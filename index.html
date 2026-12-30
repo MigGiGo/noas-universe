@@ -135,7 +135,8 @@ Diseñamos nuestra casa ideal en Los Sims|40
 Creamos una cápsula del tiempo digital|50
 Terminamos una serie juntos|35
 Creamos una historia de fantasía|40
-Diseña una mascota virtual para los dos|30`)]
+Diseña una mascota virtual para los dos|30
+Dale un abrazo a Squirtle|150`)]
 const storage='noa-online-1', $=s=>document.querySelector(s),box=$('dialog'),a=$('article')
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 const old=read('noa-events-v4',{}),classic=read('noa-romance-v2',[])
@@ -185,11 +186,12 @@ async function starGift(){
 }
 function show(html,keep=false){let y=keep?box.scrollTop:0;a.innerHTML=html;if(!box.open)box.showModal();box.scrollTop=y}
 function tabs(labels,i,fn){return '<div class="tabs">'+labels.map((v,j)=>btn(v,fn+'('+j+')',i===j)).join('')+'</div>'}
+function usesBlessing(t,i){return state.bonus>0 && !(t===2 && i===10)}
 function jobs(t=0,note=''){
  calendar()
  show('<small>Diario de Noa</small><h2>'+state.balance+' tiradas</h2>'+tabs(['Diarias','Semanales','Únicas'],t,'jobs')+'<p>'+['Hasta cinco veces al día por misión.','Una vez por semana. Se renuevan el lunes.','Una sola vez por partida.'][t]+(state.bonus?' · Bendiciones ×'+state.bonus:'')+'</p>'+missions[t].map(([label,n],i)=>{
  const count=state.counts[t][i]||0,limit=t?1:5
- return '<div class="mission"><span>'+label+'<br><em>'+count+' / '+limit+'</em></span>'+btn(count>=limit?'✓ Hecha':'Hecho · +'+n*(state.bonus?2:1),'claim('+t+','+i+')',count>=limit)+'</div>'
+ return '<div class="mission"><span>'+label+'<br><em>'+count+' / '+limit+'</em></span>'+btn(count>=limit?'✓ Hecha':'Hecho · +'+n*(usesBlessing(t,i)?2:1),'claim('+t+','+i+')',count>=limit)+'</div>'
  }).join('')+'<div role="status">'+note+'</div>',!!note)
 }
 function claim(t,i){
@@ -197,8 +199,8 @@ function claim(t,i){
  const group=state.counts[t],count=group[i]||0
  if(count>=(t?1:5))return
  group[i]=count+1
- const amount=Number(missions[t][i][1])*(state.bonus?2:1)
- if(state.bonus)state.bonus--
+ const amount=Number(missions[t][i][1])*(usesBlessing(t,i)?2:1)
+ if(usesBlessing(t,i))state.bonus--
  state.balance+=amount;update();jobs(t,'✦ +'+amount+' · Saldo '+state.balance)
 }
 function activeIds(){return Object.keys(state.bag).map(Number).filter(i=>!paused(i))}
