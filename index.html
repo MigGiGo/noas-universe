@@ -24,7 +24,7 @@ input{padding:10px;width:110px;border-radius:8px;font:inherit}
 @media(max-width:600px){footer{flex-wrap:wrap;justify-content:center;gap:8px}footer button,.tabs button{font-size:12px;padding:10px}.mission{font-size:13px}#progress{font-size:13px}section{padding-top:27svh}h1{font-size:15vw}}
 .logo-star{display:inline-grid;place-items:center;padding:0;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit}.logo-star:focus-visible{outline:2px solid #ffdfa3}.logo-star svg{pointer-events:none}</style><link rel="stylesheet" href="wish.css?v=6"><script src="wish.js?v=12"></script>
 <main><aside></aside><header><b><button type="button" class="logo-star" aria-label="Estrella de Noa" onclick="starGift()"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16"/><ellipse cx="22" cy="22" rx="23" ry="7" transform="rotate(-35 22 22)"/><path fill="#ffe2ae" d="M22 7L25 19L35 22L25 25L22 37L19 25L9 22L19 19Z"/></svg></button>Yiro × Noa</b><nav><button onclick="album()">❖ Colección</button><button id="wallet" onclick="jobs()"></button></nav></header>
-<section><small>✦　Un regalo de Yiro　 ───</small><h1>Noa's<br><em>Universe</em></h1><p>Para ti, Noa. He escondido 72 sorpresas<br>entre las estrellas. ¿Cuál te tocará hoy?</p><div class="row"><button class="gold" onclick="pull(1)">✦　Tirar ×1</button><button onclick="pull(10)">✧　Tirar ×10</button></div><button id="jobs" onclick="jobs()">▤　Misiones　↗</button> <button id="pity" onclick="guarantee()"></button></section>
+<section><button class="gold" onclick="party()">✦ Nochevieja · 2027</button><h1>Noa's<br><em>Universe</em></h1><p>Para ti, Noa. He escondido 72 sorpresas<br>entre las estrellas. ¿Cuál te tocará hoy?</p><div class="row"><button class="gold" onclick="pull(1)">✦　Tirar ×1</button><button onclick="pull(10)">✧　Tirar ×10</button></div><button id="jobs" onclick="jobs()">▤　Misiones　↗</button> <button id="pity" onclick="guarantee()"></button></section>
 <footer><div id="progress"></div><nav><button id="stock" onclick="inventory()">Inventario</button><button onclick="events()">☾ Eventos</button></nav></footer></main>
 <dialog id="box"><button class="close" aria-label="Cerrar" onclick="box.close()">×</button><article></article></dialog>
 <script>
@@ -342,7 +342,7 @@ function advent(){
 }
 function events(note=''){
  const e=active()
- show('<small>Eventos de temporada</small><h2>Agenda estelar</h2>'+note+e.map(({title,key,desc,n},i)=>'<div class="mission"><span>'+title+'<br>'+desc+'</span>'+btn(state.events[key]?'✓ Listo':n>0?'Hecho · +'+n:'Abrir','prize('+i+',\''+key+'\')',!!state.events[key])+'</div>').join('')+
+ show('<small>Eventos de temporada</small><h2>Agenda estelar</h2>'+btn('✦ Nuestro primer Año Nuevo juntos','party()')+note+e.map(({title,key,desc,n},i)=>'<div class="mission"><span>'+title+'<br>'+desc+'</span>'+btn(state.events[key]?'✓ Listo':n>0?'Hecho · +'+n:'Abrir','prize('+i+',\''+key+'\')',!!state.events[key])+'</div>').join('')+
  '<div class="mission"><span>🕵️ Detective Noa · '+state.chapter+'/3<br>El robo de la estrella</span>'+btn(state.chapter===3?'Resuelto':'Jugar','detective()',state.chapter===3)+'</div>'+
  (state.events['anniversary'+new Date().getFullYear()]?btn('Releer carta','anniversary()'):'')+
  advent()+'<details><summary>Calendario y fechas especiales</summary><p>San Valentín · 14 de febrero<br>Adviento · 1 al 24 de diciembre<br>Reto cooperativo · sábado y domingo</p><p>Guarda solo el día y el mes en este navegador.</p>'+['Cumpleaños','Aniversario'].map((l,i)=>'<label>'+l+' <input id="date'+i+'" placeholder="DD/MM" maxlength="5" value="'+state.dates[i].split('-').reverse().join('/')+'"></label>').join('')+btn('Guardar fechas','dates()')+'<p id="error"></p></details>')
@@ -352,7 +352,7 @@ function dates(){
  if(vals.some(v=>v&&(!/^\d\d-\d\d$/.test(v)||isNaN(Date.parse('2000-'+v))||new Date('2000-'+v).toISOString().slice(5,10)!==v))){$('#error').textContent='Usa una fecha válida en formato DD/MM.';return}
  state.dates=vals;update();events('<p>Fechas guardadas.</p>')
 }
-function anniversary(){show('<small>'+new Date().getFullYear()+' · Yiro × Noa</small><h2>Otro año en órbita</h2><p>Noa, si pudiera guardar un sonido de este año sería tu risa en mitad de una partida. Hoy quiero que cada uno elija un recuerdo de los dos y lo cuente desde su lado de la llamada. Te quiero. ❤️</p>'+btn('Volver','events()'))}
+function anniversary(){show('<small>'+new Date().getFullYear()+' · Yiro × Noa</small><h2>Tú y yo en órbita</h2><p>Noa, si pudiera guardar un sonido de este año sería tu risa en mitad de una partida. Hoy quiero que cada uno elija un recuerdo de los dos y lo cuente desde su lado de la llamada. Te quiero. ❤️</p>'+btn('Volver','events()'))}
 function prize(i,key){
  const e=active()[i]
  if(!e||e.key!==key||state.events[key])return events()
@@ -380,4 +380,119 @@ function batch(){show('<small>✦ Invocación múltiple ✦</small><h2>Diez estr
 function next(){card(queue.shift(),false);revealLetter()}
 function card(i,old){let [title,msg]=cards[i];show('<div class="gem" style="color:'+tone(i)+'">'+title.split(' ')[0]+'</div>'+rating(i)+'<small>✦ '+(isClassic(i)?'Clásica · Regalo de Yiro':'Regalo de Yiro')+' ✦</small><h2>'+title.slice(title.indexOf(' ')+1)+'</h2><p>'+msg+'</p>'+(old===2?'<button onclick="batch()">Volver a las diez estrellas</button>':old?'<button onclick="album()">Volver a la colección</button>':queue.length?'<button class="gold" onclick="next()">Siguiente sorpresa · '+queue.length+'</button>':'<button onclick="album()">Colección</button> <button class="gold" onclick="pull(1)">Otra tirada</button>'))}
 update();document.querySelector('aside').innerHTML=Array.from({length:48},()=>'<span style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;font-size:'+(5+Math.random()*12)+'px;animation-delay:-'+Math.random()*3+'s">✦</span>').join('')
+</script><style>
+.nySky{background:radial-gradient(ellipse at bottom,#653c78,transparent 76%),#151333;border:1px solid #ffcfa657;border-radius:22px;padding:20px 8px;margin:12px auto;position:relative;overflow:hidden}
+.nySky h2{margin:10px 0;color:#ffdfa8;font:italic 36px Georgia}
+#nyClock{font:30px monospace;color:#fff4da}
+.nyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px auto}
+.nyGrid button{padding:12px 3px;border-radius:15px;min-width:0}
+.nyGrid .picked{background:#ffdfad;color:#301c46}
+.nySky em{position:absolute;left:var(--x);top:40%;pointer-events:none;color:#ffd691;animation:burst 2s infinite ease-out}
+@keyframes burst{from{transform:scale(.1)}to{transform:scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nySky em{animation:none}}
+#nyNote{width:95%;background:#151333;color:white;padding:10px;border-radius:12px;font:16px Georgia}
+</style>
+<script>
+const midnight=Date.parse('2027-01-01T00:00:00+01:00')
+const times=[-300,-240,-180,-120,-60,-15,0,15]
+const titles=['Bienvenida · 50 tiradas','Parejas bajo las estrellas','Un mensaje de Yiro','Ruleta de planes','Últimas 100 tiradas','Hasta luego, 2026','★ Legendaria exclusiva','Primera carta de 2027']
+const ny=state.noche27??={grapes:[],bingo:[],months:[]}
+const unlocked=i=>Date.now()>=midnight+times[i]*60000
+const backNY=()=>btn('← Nochevieja','party()')
+function party(keep=false){
+ show('<div class="nySky" id="nyHome"><small>31 DIC · MADRID · 01 ENE</small><h2>Nuestro primer Año Nuevo juntos</h2><div id="nyClock"></div></div>'+
+ '<div class="nyGrid">'+['🍇 Uvas '+ny.grapes.length+'/12','Trivial','Bingo','Rasca','Escape','Cápsula','12 planes'].map((l,i)=>btn(l,['grapes()','quiz(0)','bingoNY()','scratchNY()','escapeNY(0)','capsule()','plansNY()'][i])).join('')+'</div>'+
+ titles.map((l,i)=>'<div class="mission"><span>'+['19:00','20:00','21:00','22:00','23:00','23:45','00:00','00:15'][i]+' · '+l+'</span>'+btn(!unlocked(i)?'🔒':ny[i]?'✓ Ver':'Abrir','giftNY('+i+')',!unlocked(i))+'</div>').join('')+btn('Todos los eventos','events()'),keep)
+ tickNY()
+}
+let stageNY=times.filter((_,i)=>unlocked(i)).length
+function tickNY(){
+ const c=$('#nyClock')
+ if(!box.open||!c)return
+ const k=times.filter((_,i)=>unlocked(i)).length
+ if(k!==stageNY){stageNY=k;party(true);return}
+ let t=Math.ceil((midnight-Date.now())/1000)
+ c.textContent=t>0?[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(pad).join(':'):'¡Feliz 2027!'
+ if(t<=0&&!$('.nySky em'))c.insertAdjacentHTML('afterend',sparks())
+}
+function sparks(){return '<em style="--x:10%">✺</em><em style="--x:86%;animation-delay:-1s">✺</em>'}
+setInterval(tickNY,1000)
+function pageNY(title,body){show('<small>Yiro ✦ Noa · 2027</small><h2>'+title+'</h2>'+body+'<p></p>'+backNY())}
+function giftNY(i){
+ if(!unlocked(i))return party()
+ if(!ny[i]){
+ ny[i]=true
+ state.balance+=i===0?50:i===4?100:0
+ update()
+ }
+ if(i===1)return pairsNY()
+ if(i===3)return wheelNY()
+ pageNY(titles[i],[
+ '<p>He dejado 50 tiradas en tu saldo. Si te sale la misma carta tres veces, esta vez le toca dar explicaciones a la estrella de arriba.</p>',
+ '',
+ '<p>Amor, si estás leyendo esto, hazme un favor. Dale un abrazo al Squirtle de mi parte. Y dile que en cuanto pueda me toca a mí. ❤️</p>',
+ '',
+ '<p>Ya tienes las 100 tiradas en tu saldo. Te mando toda mi suerte, que para las rankeds de hoy ya no la necesito.</p>',
+ '<p>Noa, si en enero me hubiesen preguntado qué iba a recordar de este año, jamás habría dicho «las horas en Discord». Y ahora pienso en todas esas veces que acabamos hablando de cualquier tontería cuando íbamos a jugar y me sale una sonrisa. Gracias por hacerme tan buena compañía. ❤️</p>',
+ '<div class="nySky">'+sparks()+'★★★★★<h2>El primer abrazo</h2>Mi parte favorita de 2026 fue conocerte. Y mi parte favorita de 2027 va a ser poder abrazarte.<p>Una carta solo para ti, guardada aquí para siempre.</p></div>',
+ '<p>¡Feliz año, amor! Es el primero que empezamos juntos y me hace muchísima ilusión. Mi primer deseo es que este año tengamos tantas risas en persona como las que hemos tenido con los cascos puestos. Y que cuando digamos «una más y nos vamos», alguna vez sea verdad.</p>Con cariño, Yiro ❤️'
+ ][i])
+}
+const wishes=['Me encanta cuando te ríes y se te olvida lo que ibas a decir.','Vale por una tarde de sofá y manta.','Tú eliges el próximo juego. Yo aprendo.','Mi dúo favorito, hasta en las derrotas.','Un brindis por aquel mayo en el que empezamos a hablar.','Te debo una foto haciendo el idiota.','Mi deseo para ti es que tengas muchos días tranquilos.','Squirtle tiene la custodia provisional de mis abrazos.','Quiero hacer contigo una playlist para el coche.','Una noche de pelis malas y comentarios aún peores.','Hoy me guardo una sonrisa tuya para mañana.','Si pudiera repetir 2026, volvería a buscarte. ❤️']
+function gridNY(items,fn,selected=[]){return '<div class="nyGrid">'+items.map((l,i)=>'<button class="'+(selected.includes(i)?'picked':'')+'" onclick="'+fn+'('+i+')">'+l+'</button>').join('')+'</div>'}
+function grapes(i){
+ if(i!=null&&!ny.grapes.includes(i)){ny.grapes.push(i);update()}
+ pageNY('Las doce uvas','<p>'+(wishes[i]||'Abre una uva cuando te apetezca. Cada una guarda algo nuestro.')+'</p>'+gridNY(wishes.map((_,j)=>'🍇 '+(j+1)),'grapes',ny.grapes)+ny.grapes.length+' / 12')
+}
+function challengeNY(list,fn,n,msg=''){
+ if(n===list.length)return pageNY('¡Lo has conseguido!',fn==='quiz'?'Conoces a Yiro demasiado bien.':'Has liberado a Squirtle. Su primera petición es un abrazo. 🐢')
+ const [q,...opts]=list[n]
+ pageNY((n+1)+' / '+list.length,'<p>'+q+'</p>'+opts.map((l,j)=>btn(l,fn+'('+n+','+j+')')).join(' ')+'<p>'+msg+'</p>')
+}
+function quiz(n,j){challengeNY([['¿Qué posición juego en el LoL?','Jungla','ADC','Top'],['¿Qué reparto en el camión?','Yogures','Uvas','Porras'],['¿Qué campeona elegiría para lanzarme de cabeza?','Yuumi','Janna','Samira']],'quiz',n+Number(j===[1,0,2][n]),j!=null&&j!==[1,0,2][n]?'Prueba otra vez 😜':'')}
+function escapeNY(n,j){challengeNY([['Squirtle está encerrado. La cerradura pide el número de uvas de esta noche.','10','12','24'],['El espejo refleja 7202. ¿Qué código marcas?','2027','2072','2702'],['La última puerta solo se abre con una dorada garantizada desde cero. ¿Cuántas tiradas?','80','90','150']],'escapeNY',n+Number(j===[1,0,2][n]),j!=null&&j!==[1,0,2][n]?'Esa llave no encaja.':'')}
+function bingoNY(i){
+ let b=ny.bingo
+ if(i!=null){b.includes(i)?b.splice(b.indexOf(i),1):b.push(i);update()}
+ pageNY('Bingo de sofá',([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(r=>r.every(x=>b.includes(x)))?'¡Línea! 🎉':'Marca lo que vaya pasando.')+gridNY(['Un petardo','Un meme','Un brindis','Un anuncio','Abrazo a 🐢','Un bostezo','Un «feliz año»','Una risa','Una uva'],'bingoNY',b))
+}
+const plans=['Chocolate y peli','Cena por Discord','Paseo al atardecer','Duelo de dibujos','Recordar nuestro mayo','Pícnic','Noche de estrellas','Helado y paseo','Torneo de TFT','Maratón de miedo','Cocinar juntos','Repetir las uvas']
+function plansNY(i){if(i!=null&&!ny.months.includes(i)){ny.months.push(i);update()}pageNY('Doce citas', (plans[i]||'Elige un mes para descubrir el plan.')+gridNY('Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' '),'plansNY',ny.months))}
+function wheelNY(){
+ pageNY('Ruleta de planes','<div class="nySky"><h2 id="spinNY">'+(plans[ny.spin]||'✧')+'</h2></div>'+btn('Girar','spinNYnow(this)'))
+}
+function spinNYnow(b){
+ b.disabled=true
+ let n=18,c=$('#spinNY')
+ let timer=setInterval(()=>{if(!c.isConnected)return clearInterval(timer);let i=Math.floor(Math.random()*12);c.textContent=plans[i];if(!--n){clearInterval(timer);ny.spin=i;update();b.disabled=false}},90)
+}
+function scratchNY(){
+ pageNY('Rasca la estrella','<div style="position:relative;padding:32px 4px">Premio ✦ Yiro jugará una partida con el campeón que tú elijas.<canvas width="300" height="100" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>'+btn('Revelar',"this.previousElementSibling.querySelector('canvas')?.remove()"))
+ let c=a.querySelector('canvas'),x=c.getContext('2d')
+ x.fillStyle='#9569aa';x.fillRect(0,0,300,100);x.fillStyle='white';x.font='40px Georgia';x.fillText('✦',130,65)
+ x.globalCompositeOperation='destination-out'
+ c.onpointermove=c.onpointerdown=e=>{if(!e.buttons)return;let r=c.getBoundingClientRect();x.beginPath();x.arc(e.offsetX*300/r.width,e.offsetY*100/r.height,21,0,7);x.fill()}
+}
+function capsule(){
+ pageNY('Querida Noa de 2027…','<p>¿Qué te gustaría que hiciéramos juntos? Se guarda solo en este navegador.</p><textarea id="nyNote" rows="5" maxlength="2000"></textarea>')
+ let field=$('#nyNote');field.value=ny.note||'';field.oninput=()=>{ny.note=field.value;update()}
+}
+let deckNY,matchedNY,firstNY
+function pairsNY(){
+ deckNY=Array.from('🌙💎🌸⭐🍇🎀'.repeat(2))
+ for(let i=11;i;i--){let j=Math.floor(Math.random()*(i+1));[deckNY[i],deckNY[j]]=[deckNY[j],deckNY[i]]}
+ matchedNY=[];firstNY=null
+ pageNY('Encuentra las parejas',gridNY(deckNY.map(()=>'✦'),'flipNY')+btn('Barajar','pairsNY()'))
+}
+function flipNY(i){
+ if(firstNY===-1||firstNY===i||matchedNY.includes(i))return
+ const cells=a.querySelectorAll('.nyGrid button')
+ cells[i].textContent=deckNY[i]
+ if(firstNY===null){firstNY=i;return}
+ const j=firstNY;firstNY=null
+ if(deckNY[j]===deckNY[i]){
+ matchedNY.push(i,j)
+ if(matchedNY.length===12)pageNY('¡Seis parejas!','La séptima somos tú y yo. ❤️<p></p>'+btn('Otra partida','pairsNY()'))
+ }else{firstNY=-1;setTimeout(()=>{if(cells[i].isConnected){cells[i].textContent=cells[j].textContent='✦';firstNY=null}},720)}
+}
 </script></html>
