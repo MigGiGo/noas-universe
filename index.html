@@ -521,7 +521,7 @@ function duo(labels,fn,selected=[]){
  return '<div class="duo">'+labels.map((l,i)=>'<button class="'+(selected.includes(i)?'lit':'')+'" onclick="'+fn+'('+i+')">'+l+'</button>').join('')+'</div>'
 }
 function nook(){
- cozy('Un poquito de mí','<p>Amor, mientras estoy fuera te dejo por aquí un poquito de mí. ¿Qué te apetece hacer?</p><strong>✦ '+pet.stars+' luceros · '+pet.cards.length+' / 12 postales</strong>',duo(['♡ Mini Yiro','✉ Ábreme cuando…','🐢 Cuidar a Miga','✦ Gacha de postales'],'visitNook'),true)
+ cozy('Un poquito de mí','<p>Amor, mientras estoy fuera te dejo por aquí un poquito de mí. ¿Qué te apetece hacer?</p><strong>✦ '+pet.stars+' luceros · '+pet.cards.length+' / 12 postales</strong>',duo(['♡ Mini Yiro','✉ Ábreme cuando…','🐢 Cuidar a Squirtle','✦ Gacha de postales'],'visitNook'),true)
 }
 function visitNook(i){[miniYiro,lettersNoa,miga,postcards][i]()}
 const messagesNoa=[
@@ -553,23 +553,23 @@ function lettersNoa(i){
 }
 const hats=['','🎀','🎉','👑','🌸','⭐']
 function miga(i){
- let line=pet.sleep?'Está soñando con una montaña de fresas.':'Miga quiere enseñarte su rincón favorito.'
- if(i===3){pet.hat=(pet.hat+1)%Math.min(hats.length,1+Math.floor(pet.turn/3));line=pet.turn<3?'Cuídala tres veces para conseguir su primer accesorio.':'¡Desfile de moda!'}
+ let line=pet.sleep?'Está soñando con una montaña de fresas.':'Squirtle quiere enseñarte su rincón favorito.'
+ if(i===3){pet.hat=(pet.hat+1)%Math.min(hats.length,1+Math.floor(pet.turn/3));line=pet.turn<3?'Cuídalo tres veces para conseguir su primer accesorio.':'¡Desfile de moda!'}
  else if(i!=null){
- if(pet.sleep&&i!==2)line='Está dormida. Despiértala primero con un toque suave.'
+ if(pet.sleep&&i!==2)line='Está dormido. Despiértalo primero con un toque suave.'
  else{
  if(i===2)pet.sleep=!pet.sleep
- line=['¡Ñam! Le ha quedado una semillita en la nariz.','Se ha acurrucado en tu mano.',pet.sleep?'Se ha dormido en mitad de un bostezo.':'¡Buenos días, dormilona!'][i]
+ line=['¡Ñam! Le ha quedado una semillita en la nariz.','Se ha acurrucado en tu mano.',pet.sleep?'Se ha dormido en mitad de un bostezo.':'¡Buenos días, dormilón!'][i]
  pet.turn++;pet.stars++;line+=' ✦ +1 lucero'
  if(pet.turn%3===0&&pet.turn<=15){pet.hat=pet.turn/3;line+=' · Nuevo accesorio'}
  }}
- cozy('Miga','<svg viewBox="0 0 240 155" aria-label="Tortuguita verde con caparazón de flores"><ellipse cx="118" cy="139" rx="101" ry="9" fill="#180e32" opacity=".5"/><g fill="#83d8b2"><ellipse cx="76" cy="126" rx="19" ry="15"/><ellipse cx="138" cy="126" rx="19" ry="15"/><path d="M52 120Q15 119 14 95L60 108Z"/></g><path fill="#38958c" stroke="#acecbe" stroke-width="6" d="M35 116C38 17 158 18 168 116Q109 133 35 116Z"/><g fill="#ffe1a3" font-size="25"><text x="64" y="100">✿</text><text x="95" y="78">✿</text><text x="119" y="107">✿</text></g><circle cx="181" cy="92" r="37" fill="#a5efbd"/><path d="'+(pet.sleep?'M159 89q6 6 12 0m20 0q6 6 12 0':'M165 86v6m32-6v6')+'M176 99q5 6 10 0" fill="none" stroke="#223544" stroke-width="4" stroke-linecap="round"/><text x="159" y="60" font-size="36">'+hats[pet.hat]+'</text><text x="50" y="40" fill="#ffd994">'+(pet.sleep?'z z z':'♡')+'</text></svg><p>'+line+'</p><strong>✦ '+pet.stars+' luceros · '+Math.min(5,Math.floor(pet.turn/3))+'/5 accesorios</strong>',duo(['🍓 Merienda','♡ Mimos',pet.sleep?'Despertar':'Dormir','Cambiar look'],'miga')+btn('Ir al gacha','postcards()'))
+ cozy('Squirtle','<svg viewBox="0 0 240 266" role="img" aria-label="El Squirtle de Noa con los brazos levantados"><defs><radialGradient id="plush" cx=".35" cy=".25" r=".8"><stop stop-color="#b6e8ed"/><stop offset=".74" stop-color="#72c2d0"/><stop offset="1" stop-color="#4894a8"/></radialGradient></defs><ellipse cx="120" cy="248" rx="92" ry="11" fill="#201437" opacity=".6"/><g stroke="#40899a" stroke-width="2" fill="url(#plush)"><ellipse cx="120" cy="224" rx="44" ry="31"/><ellipse cx="120" cy="171" rx="69" ry="67" fill="#ffdfa1" stroke="#fff1d7" stroke-width="8"/><path d="M66 141L83 170L68 210M174 141L157 170L173 210M83 170H157M120 129V218M90 228L120 218L150 228" fill="none" stroke="#896743"/><path d="M81 134Q55 98 37 100Q28 85 23 105Q8 113 22 137Q34 161 59 162Q77 155 81 134M159 134Q185 98 203 100Q212 85 217 105Q232 113 218 137Q206 161 181 162Q163 155 159 134"/><path d="M47 111Q54 30 120 30Q186 30 193 111Q193 142 120 140Q47 140 47 111Z"/><rect x="36" y="188" width="57" height="62" rx="23" transform="rotate(12 65 219)"/><rect x="147" y="188" width="57" height="62" rx="23" transform="rotate(-12 175 219)"/></g>'+[84,156].map(x=>'<g transform="translate('+x+' 79)">'+(pet.sleep?'<path d="M-11 0Q0 10 11 0" fill="none" stroke="#27243c" stroke-width="3"/>':'<path d="M-10 15Q-11 -19 0 -19Q11 -19 10 15Z" fill="#251e30"/><path d="M-8 12V2Q0 12 8 2V12Z" fill="#cf394a"/><ellipse cy="-10" rx="5" ry="7" fill="white"/>')+'</g>').join('')+'<path d="M65 103Q84 108 104 113L120 120L136 113Q156 108 175 103M108 99l2 4m22-4l-2 4" stroke="#274155" stroke-width="2" fill="none" stroke-linecap="round"/><text x="96" y="42" font-size="40">'+hats[pet.hat]+'</text><text x="18" y="63" fill="#ffd994">'+(pet.sleep?'z z z':'♡')+'</text></svg><p>'+line+'</p><strong>✦ '+pet.stars+' luceros · '+Math.min(5,Math.floor(pet.turn/3))+'/5 accesorios</strong>',duo(['🍓 Merienda','♡ Mimos',pet.sleep?'Despertar':'Dormir','Cambiar look'],'miga')+btn('Ir al gacha','postcards()'))
 }
 const souvenirs=['🌙 Una llamada hasta las tantas','🍇 La uva que se escapó','🎧 Tu voz en mis cascos','🐢 Un abrazo de guardia','🎮 Una última partida','🚚 Copiloto de madrugada','🌠 Un deseo de mayo','🍿 La peli que no terminamos','💌 El primer hola','🎆 Nuestra primera Nochevieja','🌌 Dos cielos, una hora','💜 El abrazo pendiente']
 function postcards(draw=false){
  let remaining=souvenirs.map((_,i)=>i).filter(i=>!pet.cards.includes(i))
  if(draw&&pet.stars&&remaining.length){pet.stars--;pet.cards.push(remaining[Math.floor(Math.random()*remaining.length)])}
  let id=pet.cards.at(-1)
- cozy('Postales de medianoche','<strong>✦ '+pet.stars+' luceros · '+pet.cards.length+'/12</strong><p>'+(id==null?'Empiezas con cinco luceros. Cuida a Miga para conseguir más.':souvenirs[id])+'</p>'+(pet.cards.length===12?'¡Colección completa! ♡':'Cada tirada descubre una postal nueva. Tus tiradas habituales quedan intactas.'),btn('Tirar · 1 lucero','postcards(true)',!pet.stars||pet.cards.length===12)+' '+btn('Cuidar a Miga','miga()')+'<div class="duo">'+souvenirs.map((s,i)=>'<span>'+(pet.cards.includes(i)?s:'✧ '+(i+1))+'</span>').join('')+'</div>')
+ cozy('Postales de medianoche','<strong>✦ '+pet.stars+' luceros · '+pet.cards.length+'/12</strong><p>'+(id==null?'Empiezas con cinco luceros. Cuida a Squirtle para conseguir más.':souvenirs[id])+'</p>'+(pet.cards.length===12?'¡Colección completa! ♡':'Cada tirada descubre una postal nueva. Tus tiradas habituales quedan intactas.'),btn('Tirar · 1 lucero','postcards(true)',!pet.stars||pet.cards.length===12)+' '+btn('Cuidar a Squirtle','miga()')+'<div class="duo">'+souvenirs.map((s,i)=>'<span>'+(pet.cards.includes(i)?s:'✧ '+(i+1))+'</span>').join('')+'</div>')
 }
 </script></html>
