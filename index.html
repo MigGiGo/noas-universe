@@ -24,7 +24,7 @@ input{padding:10px;width:110px;border-radius:8px;font:inherit}
 @media(max-width:600px){footer{flex-wrap:wrap;justify-content:center;gap:8px}footer button,.tabs button{font-size:12px;padding:10px}.mission{font-size:13px}#progress{font-size:13px}section{padding-top:27svh}h1{font-size:15vw}}
 .logo-star{display:inline-grid;place-items:center;padding:0;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit}.logo-star:focus-visible{outline:2px solid #ffdfa3}.logo-star svg{pointer-events:none}</style><link rel="stylesheet" href="wish.css?v=6"><script src="wish.js?v=12"></script>
 <main><aside></aside><header><b><button type="button" class="logo-star" aria-label="Estrella de Noa" onclick="starGift()"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16"/><ellipse cx="22" cy="22" rx="23" ry="7" transform="rotate(-35 22 22)"/><path fill="#ffe2ae" d="M22 7L25 19L35 22L25 25L22 37L19 25L9 22L19 19Z"/></svg></button>Yiro × Noa</b><nav><button onclick="album()">❖ Colección</button><button id="wallet" onclick="jobs()"></button></nav></header>
-<section><button class="gold" onclick="party()">✦ Nochevieja · 2027</button> <button id="little" onclick="nook()">♡ Un poquito de mí</button><br><button class="gold" onclick="station27()">🚂 El tren de Noa · Jugar</button> <button id="mapBtn" onclick="space28()">🪐 Mapa de planetas</button> <button onclick="mail29()">💌 Buzón</button><h1>Noa's<br><em>Universe</em></h1><p>Para ti, Noa. He escondido 72 sorpresas<br>entre las estrellas. ¿Cuál te tocará hoy?</p><div class="row"><button class="gold" onclick="pull(1)">✦　Tirar ×1</button><button onclick="pull(10)">✧　Tirar ×10</button></div><button id="jobs" onclick="jobs()">▤　Misiones　↗</button> <button id="pity" onclick="guarantee()"></button></section>
+<section><button class="gold" onclick="feria.hub()">🎡 La feria de los dos</button><br><button class="gold" onclick="party()">✦ Nochevieja · 2027</button> <button id="little" onclick="nook()">♡ Un poquito de mí</button><br><button class="gold" onclick="station27()">🚂 El tren de Noa · Jugar</button> <button id="mapBtn" onclick="space28()">🪐 Mapa de planetas</button> <button onclick="mail29()">💌 Buzón</button><h1>Noa's<br><em>Universe</em></h1><p>Para ti, Noa. He escondido 72 sorpresas<br>entre las estrellas. ¿Cuál te tocará hoy?</p><div class="row"><button class="gold" onclick="pull(1)">✦　Tirar ×1</button><button onclick="pull(10)">✧　Tirar ×10</button></div><button id="jobs" onclick="jobs()">▤　Misiones　↗</button> <button id="pity" onclick="guarantee()"></button></section>
 <footer><div id="progress"></div><nav><button id="stock" onclick="inventory()">Inventario</button><button onclick="events()">☾ Eventos</button></nav></footer></main>
 <dialog id="box"><button class="close" aria-label="Cerrar" onclick="box.close()">×</button><article></article></dialog>
 <script>
@@ -817,7 +817,7 @@ function panel28(title,body){
 function space28(){
  let xp=orbit.seen.length+orbit.catchCount*2+orbit.served*3+orbit.loot.length*5
  const places=[['Hogar','Squirtle y expediciones','#ec9b75','home28()'],['Naturaleza','Pesca y acuario','#57d6c6','lake28()'],['Cocina','Restaurante','#f7bc4c','chef28()'],['Corazón',orbit.seen.length+'/100 motivos','#ee79af','heart28()'],['Arcade','Juegos y tren','#9787ff','station27()'],['Deseos','Gacha y postales','#6fbee6','wishes28()'],['Nochevieja','Uvas y cartas','#ff966c','party()'],['Mi rincón','Sobres y Mini Yiro','#be80dd','nook()']]
- view27('El universo de Noa',route27('💌 Buzón para dos','Abrazos, cartas y sorpresas','mail29()')+'<div class="scene">Nivel '+(1+Math.floor(xp/25))+'　·　'+xp+' XP<progress max="25" value="'+xp%25+'"></progress>Explora a tu ritmo. Leer, pescar, servir platos y viajar suman experiencia.</div><div class="orbits">'+places.map(([name,sub,h,go])=>'<button onclick="'+go+'"><i style="--h:'+h+'"></i>'+name+'<span>'+sub+'</span></button>').join('')+'</div>'+btn('Volver a la portada','box.close()'),true)
+ view27('El universo de Noa',route27('🎡 La feria de los dos','Juegos, jardín y planes para dos','feria.hub()')+route27('💌 Buzón para dos','Abrazos, cartas y sorpresas','mail29()')+'<div class="scene">Nivel '+(1+Math.floor(xp/25))+'　·　'+xp+' XP<progress max="25" value="'+xp%25+'"></progress>Explora a tu ritmo. Leer, pescar, servir platos y viajar suman experiencia.</div><div class="orbits">'+places.map(([name,sub,h,go])=>'<button onclick="'+go+'"><i style="--h:'+h+'"></i>'+name+'<span>'+sub+'</span></button>').join('')+'</div>'+btn('Volver a la portada','box.close()'),true)
 }
 function wishes28(){panel28('Deseos',route27('Cartas de siempre','Volver a la portada para tirar','box.close()')+route27('Postales de medianoche','Usa luceros','postcards()')+route27('Colección','Abrir el álbum','album()'))}
 function home28(){panel28('Hogar',route27('Cuidar a Squirtle','Comida, descanso y mimos','miga()')+route27('Expediciones',orbit.trip?'Ver viaje en curso':'5, 15 o 30 minutos','sail28()')+route27('Mercadillo','Decora la habitación','market27()'))}
@@ -985,4 +985,379 @@ if(typeof location!=='undefined'){
  incoming29()
  window.addEventListener('hashchange',()=>{if(location.hash==='#buzon')mail29();else incoming29()})
 }
+</script><script>
+// Noa · Feria de los dos
+const feria=(()=>{
+const style=document.createElement('style')
+style.textContent=`
+.f30{color:#fff4ec;text-align:left;line-height:1.55}
+.f30 h2{font:italic 32px Georgia;letter-spacing:-1px;margin:12px 0}
+.f30 p{font-size:16px;line-height:1.5;margin:12px 0}
+.f30 button{padding:11px 12px;white-space:normal;line-height:1.35;font-size:14px}
+.f30 .tile30{position:relative;text-align:left;background:linear-gradient(145deg,#49365f,#1c1c42);border-radius:16px;border:1px solid #ffc49255;display:flex;flex-direction:column;justify-content:center;min-height:98px}
+.f30 .tile30:nth-child(3n){background:linear-gradient(145deg,#244561,#221c43)}
+.tile30 span{color:#e5ccfa;font-weight:400;margin-top:5px;font-size:13px}
+.f30 .frame30{border-radius:18px;padding:16px;background:radial-gradient(ellipse at top right,#68355788,transparent 70%),#151333;border:1px solid #fcd19266;margin:14px 0;overflow-wrap:anywhere}
+.f30 .hero30{background:radial-gradient(circle at 82% 25%,#fff5ce 0 15px,#fcb27844 16px,transparent 58px),linear-gradient(140deg,#191a41,#614274 75%,#ce8275);border-radius:22px;padding:20px;margin:12px auto}
+.f30 progress{width:100%;height:10px;accent-color:#ffc18d}
+.f30 .board30{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0}
+.f30 .board30 button{border-radius:13px;aspect-ratio:1;padding:2px;min-width:0;font-size:24px}
+.f30 .board30 span{display:block;font:12px system-ui}
+.f30 .sel30{outline:2px solid #ffc877;background:#704567}
+.f30 .strip30{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.f30 input,.f30 textarea{width:100%;background:#15152a;border:1px solid #957baf;color:white;padding:11px;border-radius:12px;font:16px system-ui;margin:8px 0;color-scheme:dark}
+.f30 canvas{width:100%;border-radius:18px;display:block;margin:10px 0}
+.f30 summary{cursor:pointer;color:#ffdea8;padding:8px 0}
+.f30 .art30{font-size:44px;text-align:center;letter-spacing:6px}
+.f30 img{width:100%;max-height:340px;object-fit:contain;border-radius:12px}
+.f30 .bar30{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.f30 .bar30 button{font-size:12px;padding:8px 10px}
+.f30 .mut30{color:#cfbfdf;font-size:14px}
+`
+document.head.append(style)
+const key='noa-feria-2027-v1'
+const s=read(key,{xp:0,claimed:0,prizes:[],pairs:[],found:[],garden:[],flowers:[],eggs:[],pets:[],answers:[],kiss:[],notes:[],scenes:[],wish:[],date:'',days:[],wins:0,top:0,skin:0})
+let timer,frame,selected=-1
+const rand=n=>Math.floor(Math.random()*n),one=x=>x[rand(x.length)],esc=escape29
+const tile=(name,sub,call)=>'<button class="tile30" onclick="feria.'+call+'">'+name+'<span>'+sub+'</span></button>'
+const b=(name,call,off=false)=>btn(name,'feria.'+call,off)
+const group=x=>'<div class="strip30">'+x+'</div>',card=x=>'<div class="frame30">'+x+'</div>'
+const meter=(v,m)=>'<progress max="'+m+'" value="'+v+'"></progress>'
+const add=(list,id,xp=4)=>{if(!list.includes(id)){list.push(id);s.xp+=xp;return true}return false}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{a.insertAdjacentHTML('beforeend','<p>Falta espacio para guardar. Conserva abierta esta pestaña.</p>')}}
+function render(title,body,root=false){
+ clearInterval(timer);cancelAnimationFrame(frame)
+ show('<div class="f30"><div class="bar30">'+(root?btn('← Mapa','space28()'):b('← Feria','hub()'))+b('✦ Pase '+Math.min(100,Math.floor(s.xp/10))+' · '+s.xp+' XP','pass()')+'</div><h2>'+title+'</h2>'+body+(root?'':'<p></p>'+b('Volver a la feria','hub()'))+'</div>')
+ save()
+}
+function hub(){
+ const links=[
+ ['🧸 La grúa',s.prizes.length+'/50 peluches','claw()'],['⚔️ Torre de niebla','Combate por turnos','dungeon()'],['🫧 Fusionar','Récord · '+s.top,'merge()'],['🏆 Pase gratuito',s.claimed+'/100 premios','pass()'],
+ ['🌱 Invernadero',s.flowers.length+'/12 flores','garden()'],['🥚 Nido de estrellas',s.pets.length+'/12 criaturas','nest()'],
+ ['🛋 Si estuviera ahí','7 escenas · '+s.scenes.length+'/28 finales','stories()'],['🔮 El futuro','Postales imaginadas','future()'],['💌 365 días',s.notes.length+' cartas leídas','letters()'],['💋 Tarro de besos',s.kiss.length+'/100','jar()'],['📆 Primera cita','Cuenta atrás y sorpresas','date()'],['📷 Nuestro álbum','Fotos y recuerdos locales','album()'],['💞 ¿Coincidimos?',s.answers.filter(x=>x!=null).length+'/100 elecciones','quiz()']]
+ render('La feria de los dos','<div class="hero30"><small>Yiro × Noa　·　2027</small><p>Dos entradas, por favor. La tortuga viene en brazos.</p>'+b('✧','secret()')+'　'+['🎡','🌷','🐚','🦋','🪷','🦊','🌠','🪐','👑','💎','💖'][s.skin]+'</div>'+[0,4,6].map((n,i)=>'<h3>'+['Luces de feria','Rincón tranquilo','Para los dos'][i]+'</h3><div class="duo">'+links.slice(n,[4,6,13][i]).map(x=>tile(...x)).join('')+'</div>').join(''),true)
+}
+function secret(open=false){render('Un secreto',card(open?'Que pudiera atravesar la pantalla y estar contigo. ❤️':b('¿Sabes qué es lo único que le falta a este universo para ser perfecto?','secret(true)')))}
+function pass(claim=false){
+ const lv=Math.min(100,Math.floor(s.xp/10))
+ let msg=''
+ if(claim&&lv>s.claimed){let coins=2*(lv-s.claimed);s.claimed=lv;s.skin=Math.floor(lv/10);trip.coins+=coins;saveTrip();msg='Has recibido '+coins+' monedas del mercadillo.'}
+ render('Pase de las estrellas',card('Nivel '+lv+' / 100 '+meter(s.xp,1000)+'<p>Cada 10 XP ganas 2 monedas. Cada 10 niveles consigues un nuevo emblema para la entrada de la feria.</p>'+b('Recoger '+(lv-s.claimed)+' premios','pass(true)',lv<=s.claimed)+' '+msg)+'<p>Gana XP atrapando peluches, fusionando, jugando combates y descubriendo recuerdos. Sin caducidad.</p>'+btn('Mercadillo','market27()')+Array.from({length:10},(_,i)=>'<p>'+['🌷','🐚','🦋','🪷','🦊','🌠','🪐','👑','💎','💖'][i]+' Nivel '+(i+1)*10+' · '+(s.claimed>=(i+1)*10?'Conseguido':'Pendiente')+'</p>').join(''))
+}
+const animals=['🐰','🐻','🐯','🐱','🐷','🐸','🦊','🐼','🐨','🐧']
+const plush=i=>animals[i%10]+' '+['Nube','Miel','Menta','Fresa','Galaxia'][Math.floor(i/10)]+' '+(1+i%10)
+const colors=['#d9d4ff','#ffcd73','#7ce2c4','#ff93ac','#a391ff']
+let crane
+function claw(note=''){
+ if(!s.rack){let ids=Array.from({length:50},(_,i)=>i),fresh=ids.filter(i=>!s.prizes.includes(i));s.rack=[];while(s.rack.length<5){let pool=fresh.length?fresh:ids;let id=pool[rand(pool.length)];s.rack.push(id);fresh=fresh.filter(x=>x!==id);ids=ids.filter(x=>x!==id)}}
+ render('La grúa de medianoche','<p>Centra la pinza sobre una burbuja y pulsa bajar. Espera a que deje de oscilar para afinar.</p><canvas id="c30" width="720" height="510" aria-label="Cinco peluches y una pinza"></canvas><div class="bar30">'+b('◀','move(-1)')+b('Bajar','move(0)')+b('▶','move(1)')+'</div><label>Posición<input aria-label="Posición de la grúa" type="range" min="34" max="326" value="180" oninput="feria.move(2,+this.value)"></label><p role="status">'+note+'</p>'+b('Cambiar peluches','rerack()')+'<details><summary>Vitrina · '+s.prizes.length+' / 50</summary>'+s.prizes.map(plush).join(' · ')+'</details>')
+ const c=$('#c30'),g=c.getContext('2d');g.scale(2,2)
+ crane={x:180,target:180,v:0,angle:0,w:0,y:58,phase:0,hit:-1}
+ let last=performance.now()
+ function draw(now){
+ if(!c.isConnected||!box.open)return
+ let q=crane,dt=Math.min(.033,(now-last)/1000);last=now
+ let acc=90*(q.target-q.x)-17*q.v
+ q.v+=acc*dt;q.x+=q.v*dt;q.w+=(-21*Math.sin(q.angle)-4*q.w-acc/180)*dt;q.angle+=q.w*dt
+ if(q.phase===1)q.y+=145*dt
+ if(q.phase===2)q.y-=125*dt
+ let x=q.x+Math.sin(q.angle)*(q.y-20)
+ if(q.y>=172&&q.phase===1){q.phase=2;q.hit=s.rack.findIndex((v,i)=>Math.abs(x-44-i*68)<21)}
+ if(q.phase===2&&q.y<=58){
+ if(q.hit<0)return claw('Se ha escapado. Prueba a ajustar la posición.')
+ let id=s.rack[q.hit],fresh=add(s.prizes,id,8);if(!fresh)s.xp+=2;s.rack=null
+ return claw('¡Has atrapado '+plush(id)+'! '+(fresh?'+8 XP':'+2 XP'))
+ }
+ let grad=g.createLinearGradient(0,0,0,255);grad.addColorStop(0,'#1c1c45');grad.addColorStop(1,'#763c77');g.fillStyle=grad;g.fillRect(0,0,360,255)
+ g.strokeStyle='#ffdc96';g.lineWidth=4;g.beginPath();g.moveTo(20,18);g.lineTo(340,18);g.stroke()
+ g.fillStyle='#ffcc87';g.fillRect(q.x-16,10,32,16)
+ g.beginPath();g.moveTo(q.x,20);g.lineTo(x,q.y);g.stroke()
+ g.textAlign='center';g.font='31px system-ui'
+ s.rack.forEach((v,i)=>{let cx=q.hit===i?x:44+i*68,cy=q.hit===i?q.y+26:198;g.fillStyle=colors[Math.floor(v/10)];g.beginPath();g.arc(cx,cy,26,0,7);g.fill();g.fillText(animals[v%10],cx,cy+10)})
+ for(let sign of [-1,1]){g.beginPath();g.moveTo(x,q.y);g.quadraticCurveTo(x+sign*38,q.y+11,x+sign*(q.phase===2?12:28),q.y+39);g.stroke()}
+ g.fillStyle='#f6d5aa';g.font='13px system-ui';g.fillText('✦    NOA’S ARCADE    ✦',180,244)
+ frame=requestAnimationFrame(draw)
+ }
+ frame=requestAnimationFrame(draw)
+}
+function rerack(){if(!crane.phase){s.rack=null;claw()}}
+function move(d,x){if(crane.phase)return;if(!d){crane.phase=1;return}crane.target=Math.max(34,Math.min(326,x??crane.target+d*17));a.querySelector('input').value=crane.target}
+const gems=['','💧','🌱','🌷','🍑','🦋','🪷','🌙','🌟','🪐','🌌','💎','👑']
+function merge(i){
+ if(!s.grid)s.grid=Array.from({length:16},()=>1+rand(3))
+ let g=s.grid,txt='Toca dos piezas iguales para fusionarlas. No tienen que estar juntas.'
+ if(i!=null){
+ if(selected===i)selected=-1
+ else if(selected>=0&&g[selected]===g[i]){
+ let n=++g[i];s.top=Math.max(s.top,n);s.xp+=n;g[selected]=1+rand(3);selected=-1
+ if(n>=12){txt='¡Corona conseguida! +50 XP. Empieza una nueva cadena.';s.xp+=50;g[i]=1}
+ }else selected=i
+ }
+ render('Jardín de burbujas',card(txt)+'<div class="board30">'+g.map((n,j)=>'<button class="'+(selected===j?'sel30':'')+'" onclick="feria.merge('+j+')">'+gems[n]+'<span>Nv. '+n+'</span></button>').join('')+'</div>Récord · '+s.top+' / 12<p>'+gems.join(' ')+'</p>')
+}
+function enemy(run){
+ run.boss=run.floor%5===0;run.max=12+run.floor*3+(run.boss?14:0);run.hp=run.max;run.name=run.boss?['🐲 Dragón de ceniza','🦑 Guardián del abismo','🦉 Reina de la niebla'][run.floor/5-1]:one(['🦇 Murciélago de humo','👻 Sombra dormilona','🕷 Tejedora lunar','🍄 Hongo feroz']);run.turn=rand(3);run.mode='fight'
+}
+function dungeon(action){
+ let r=s.run
+ if(!r||action===9){r=s.run={life:55,cap:55,atk:8,shield:0,energy:1,pots:3,floor:1,log:'Encuentra la luz en la planta 15.'};enemy(r)}
+ let dmg=()=>3+Math.floor(r.floor*.6)+(r.turn%3===2?6:0)+(r.boss?2:0)
+ if(r.mode==='loot'&&[4,5,6].includes(action)){
+ if(action===4)r.atk+=3
+ if(action===5)r.shield+=1
+ if(action===6){r.cap+=6;r.pots++}
+ r.floor++;r.life=Math.min(r.cap,r.life+10);r.log='Has descansado antes de subir.';enemy(r)
+ }else if(r.mode==='fight'&&[0,1,2,3].includes(action)&&!(action===2&&r.energy<3)&&!(action===3&&!r.pots)){
+ let hit=[r.atk,Math.ceil(r.atk/3),r.atk*3,0][action],hurt=Math.max(0,dmg()-r.shield-(action===1?10:0))
+ if(action===3){r.pots--;r.life=Math.min(r.cap,r.life+26)}
+ r.energy=action===2?0:Math.min(3,r.energy+(action===1?2:1));r.turn++;r.hp=Math.max(0,r.hp-hit)
+ if(!r.hp){s.xp+=r.boss?20:5;r.mode=r.floor===15?'win':'loot';if(r.mode==='win')s.wins++}
+ else{r.life=Math.max(0,r.life-hurt);r.log='Has hecho '+hit+' de daño y recibido '+hurt+'.';if(!r.life)r.mode='lost'}
+ }
+ let body=card('Planta '+r.floor+'/15 · ❤️ '+r.life+'/'+r.cap+meter(r.life,r.cap)+'<p>⚔ '+r.atk+'　 🛡 '+r.shield+'　 ⚡ '+r.energy+'/3</p>')
+ if(r.mode==='fight')body+=card(r.name+' · '+r.hp+' PV'+meter(r.hp,r.max)+'<p>'+r.log+'</p>Próximo ataque · '+dmg()+' antes de defensa')+'<div class="duo">'+b('Atacar · +1 ⚡','dungeon(0)')+b('Cubrirse · +2 ⚡','dungeon(1)')+b('Triple golpe','dungeon(2)',r.energy<3)+b('Curar 26 · '+r.pots,'dungeon(3)',!r.pots)+'</div><p>Cubrirse bloquea 10 y contraataca. El golpe triple cuesta 3 de energía.</p>'
+ else if(r.mode==='loot')body+=card('¡Victoria! Recuperas 10 de vida. Elige equipo.')+group(b('Espada +3','dungeon(4)')+b('Escudo +1','dungeon(5)')+b('Amuleto +6 PV y poción','dungeon(6)'))
+ else body+=card(r.mode==='win'?'Has encendido el faro. Desde abajo te saludo con las dos manos. ¡Has ganado!':'Te rescata Squirtle con una linterna y una manta. Conservas la experiencia.')+b('Nueva partida','dungeon(9)')
+ render('Torre de niebla',body)
+}
+const blooms=['🌷 Tulipán de luna','🌼 Margarita de miel','🌹 Rosa de mayo','🪷 Loto de hielo','🌺 Hibisco coral','🌻 Girasol solar','💐 Ramo del alba','🌸 Flor de cerezo','🪻 Jacinto azul','🍀 Trébol de suerte','🌵 Cactus de arena','🌲 Pino de cristal']
+const critters=['🐣 Pío','🐹 Trufa','🐭 Chispa','🦔 Púa','🦦 Rizo','🐈 Miso','🦊 Canela','🦎 Lima','🦉 Noche','🦄 Bruma','🐲 Ascua','🦭 Copito']
+const fmt=ms=>{let t=Math.ceil(Math.max(0,ms)/1000);return Math.floor(t/3600)+' h '+Math.floor(t/60)%60+' min '+t%60+' s'}
+function grow(egg,i,type){
+ const slots=egg?s.eggs:s.garden,list=egg?s.pets:s.flowers,names=egg?critters:blooms,fn=egg?'nest':'garden',dur=egg?[1,2,4]:[5,15,30],now=Date.now()
+ let msg=''
+ if(i!=null){
+ let v=slots[i]
+ if(!v&&dur[type]){let pool=[0,1,2,3].map(n=>n+4*type),unused=pool.filter(x=>!list.includes(x)&&!slots.some(h=>h&&h.id===x));slots[i]={id:one(unused.length?unused:pool),until:now+dur[type]*(egg?3600000:60000)}}
+ else if(v&&v.until<=now){msg=names[v.id];if(!add(list,v.id,12))s.xp+=3;slots[i]=null}
+ else if(v&&!egg&&!v.water){v.until-=60000;v.water=true}
+ }
+ render(egg?'Nido de estrellas':'Invernadero','<p>'+(egg?'Elige un huevo en cada nido.':'Cada semilla da una flor. Regar ahorra un minuto.')+' El tiempo sigue aunque cierres la web. Nada se estropea.</p>'+(msg?card('¡Has conseguido '+msg+'!'):'')+Array.from({length:3},(_,j)=>{
+ let v=slots[j],base=fn+'('+j
+ return card((egg?'Nido ':'Maceta ')+(j+1)+' · '+(!v?'Libre'+group(dur.map((d,k)=>b((egg?['🥚','🔮','🌠']:['🌱','🌿','🍃'])[k]+' '+d+(egg?' h':' min'),base+','+k+')')).join('')):v.until<=now?b(egg?'Eclosionar':'Recoger',base+')'):'<span id="wait30'+j+'">'+fmt(v.until-now)+'</span>'+(!egg&&!v.water?b('Regar',base+')'):'')))
+ }).join('')+'<h3>Descubrimientos · '+list.length+'/12</h3>'+list.map(x=>names[x]).join(' · '))
+ const pending=slots.map((v,j)=>v&&v.until>now?j:-1).filter(j=>j>=0)
+ if(pending.length)timer=setInterval(()=>{for(let j of pending){let el=$('#wait30'+j);if(!el||!box.open){clearInterval(timer);return}if(slots[j].until<=Date.now())return grow(egg);el.textContent=fmt(slots[j].until-Date.now())}},1000)
+}
+const scripts=[
+ ['🛏 Cinco minutos más','La almohada está fría. Debajo del edredón asoman dos pies helados. Miguel finge dormir.','Pegarle los pies','Robarle el edredón','Doy un bote. "¡Noa, eso es un arma!"','Me enrollo en la sábana como un burrito indignado.','Firmar la paz','Pedir rescate','Un abrazo hace de calefacción.','El precio son dos besos y una tostada.'],
+ ['🍿 La película','Llevamos 24 minutos viendo tráileres. El bol ya está medio vacío.','Elegir terror','Elegir comedia','Al primer ruido me escondo detrás de Squirtle.','Me río tan fuerte que nos perdemos el siguiente chiste.','Pausar la peli','Seguir viendo','Terminamos hablando hasta que sale el sol.','En los créditos te confieso que me he dormido en el minuto ocho.'],
+ ['🌙 Madrid de madrugada','Hay una calle iluminada y un parque casi vacío. Te dejo elegir.','Ir al parque','Seguir las luces','Un columpio chirría. Te reto a llegar más alto.','Una churrería acaba de abrir. Huele a chocolate.','Hacernos una foto','Guardar el móvil','Sale borrosa. La declaro portada oficial del viaje.','Volvemos despacito, de la mano y sin mirar la hora.'],
+ ['🍝 Cena para dos','La salsa burbujea. Ambos hemos echado sal pensando que el otro no lo había hecho.','Improvisar una receta','Pedir una pizza','Acabamos haciendo pasta para ocho personas.','El repartidor nos pilla vestidos de chefs.','Brindar por el desastre','Inventar una reseña','Chocamos vasos y acordamos que mañana cocinas tú.','Cinco estrellas por la compañía. La cocina queda bajo investigación.'],
+ ['🎮 Última partida','Vamos perdiendo. Yo digo que tengo un plan. Esa frase nunca ha salido bien.','Confiar en Samira','Pedir retirada','Entro a por cinco. Hay un silencio larguísimo en Discord.','Retrocedo por una vez en mi vida. Hasta el rival se sorprende.','Ver la repetición','Cerrar el juego','El vídeo acaba bautizado como "cosas que no se hacen".','La llamada dura dos horas más. Esa sí la ganamos.'],
+ ['🫂 Sin decir nada','Dejo las llaves, me siento a tu lado y te miro. "¿Cómo quieres estar ahora?"','Abrázame','Quédate cerquita','Abro los brazos y tú eliges cuándo soltarte.','Te paso la manta y me quedo a tu lado.','Escuchar la lluvia','Hablar un poco','La lluvia repiquetea en la ventana. Hoy no hace falta hacer nada más.','Te escucho hasta que terminas, sin adelantarme a tus palabras.'],
+ ['⏰ Despertar a Yiro','Son las cinco. Suena la séptima alarma. Mi mano la apaga con precisión profesional.','Decir que llega el camión','Poner a Squirtle encima','Me incorporo preguntando por los yogures. Es domingo.','Abro un ojo y me encuentro un supervisor azul.','Preparar café','Volver a dormir','En la taza hay una nota: "récord mundial, siete alarmas".','Esta vez apagamos los dos la alarma a propósito.']
+]
+function stories(i,j,k){
+ if(i==null)return render('Si estuviera ahí contigo…','<div class="duo">'+scripts.map((v,n)=>tile(v[0],s.scenes.filter(x=>Math.floor(x/4)===n).length+'/4 finales','stories('+n+')')).join('')+'</div>')
+ let r=scripts[i],line=card(r[1]),step=j==null?2:6
+ if(j!=null)line+=card(r[4+j])
+ if(k!=null){add(s.scenes,i*4+j*2+k,7);line+=card(r[8+k]+'<p>♡ '+(j?['Te guiño un ojo.','Me aprietas la mano.'][k]:['Los dos sonreímos.','Guardo ese instante para mí.'][k])+'</p>')+b('Probar otra ruta','stories('+i+')')}
+ else line+=group([0,1].map(n=>b(r[step+n],'stories('+i+','+(j==null?'':j+',')+n+')')).join(''))
+ render(r[0],line+'<p></p>'+b('Ver escenarios','stories()'))
+}
+const futures=[
+ 'Nuestro primer viaje. La maleta pesa más que nosotros. En la primera parada descubro que hemos metido tres cargadores y ni un cepillo de dientes.',
+ 'Un domingo en casa. Me levanto para hacerte el desayuno y veo que ya has dejado dos tazas preparadas. El café sale regular. El rato contigo, perfecto.',
+ 'Nuestra primera Navidad bajo el mismo techo. La estrella no se sujeta en el árbol y acabamos sentándola sobre la cabeza de Squirtle.',
+ 'Una tarde de lluvia en una casita de montaña. Se va la luz y te enseño a jugar a adivinar personajes dibujando sombras en la pared.',
+ 'Estamos en un karaoke. Me prometes que cantarás conmigo. Llega el estribillo y descubro que llevas treinta segundos grabándome.',
+ 'Un paseo frente al mar. Intentamos escribir nuestros nombres en la arena. La ola borra el mío dos veces. Tú lo vuelves a escribir.',
+ 'Una noche de verano. Abrimos las ventanas, sacamos dos sillas y debatimos qué estrella sería la mejor para vivir.',
+ 'Nuestra primera planta. Le ponemos nombre, hacemos turnos de riego y, por si acaso, adoptamos también un cactus.'
+]
+function future(i){if(i!=null)add(s.wish,i);render('Postales de un futuro posible',card(i==null?'¿Qué aventura nos inventamos hoy?':futures[i])+b('Imaginar otra','future('+one(futures.map((_,j)=>j).filter(j=>j!==i&&!s.wish.includes(j)).concat(s.wish.length===futures.length?futures.map((_,j)=>j).filter(j=>j!==i):[]))+')')+'<details><summary>Postales · '+s.wish.length+'/8</summary>'+s.wish.map(j=>card(futures[j])).join('')+'</details>')}
+const madrid=()=>{let parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let v=Object.fromEntries(parts.map(p=>[p.type,p.value]));return v.year+'-'+v.month+'-'+v.day}
+const dayNum=()=>Math.floor((Date.parse(madrid())-Date.UTC(2027,0,1))/86400000)
+const monthly=['Arrancamos nuestro primer enero juntos.','Este febrero te guardo un sitio bajo la manta.','En marzo ya tengo ganas de paseos largos contigo.','Si abril trae lluvia, yo pongo el paraguas.','Mayo siempre me recordará cómo empezamos a hablar.','En junio me apetece alargar las tardes a tu lado.','Si julio aprieta, elegimos helado.','Este agosto me gustaría mirar estrellas contigo.','En septiembre me apetece estrenar alguna rutina nuestra.','Octubre pide una peli de miedo y una manta enorme.','En noviembre te preparo un chocolate caliente imaginario.','Llegó diciembre. Me acuerdo de las primeras doce uvas de esta web.']
+const prompts=['¿Qué te haría sonreír hoy?','Te mando un beso en la frente.','Tú eliges la siguiente peli.','Si hoy te cuesta arrancar, vamos despacio.','Piensa en una canción que te gustaría enseñarme.','Hoy me apetece escuchar una historia tuya.','Te mando un abrazo para guardar en el bolsillo.','Me encantaría saber qué estás pensando.','Apunta un sitio al que quieras ir conmigo.','¿Qué nombre pondrías a nuestra próxima aventura?','Tienes permiso para robarme la sudadera en esta historia.','Me guardo una sonrisa para cuando hablemos.','¿Hoy toca jugar o charlar?','Te cambio un mal chiste por una sonrisa.','Guárdate un ratito para ti.','Me acuerdo de ti al ponerme los cascos.','¿Qué cenaríamos si estuviéramos juntos?','Hoy te cedo el mando.','Te dejo una estrella encendida.','Cuéntame algo pequeño que te haya gustado del día.','Un achuchón también para Squirtle.','Me apetece una noche de risas contigo.','Si te apetece estar en silencio, te acompaño.','Te debo una foto con cara de sueño.','Hoy elegiría volver a nuestro primer chat un minuto.','¿Qué guardarías de este mes?','Dejo aquí un beso para después.','Quiero escuchar tu versión de nuestro primer día.','Hoy te toca inventarte el final de esta nota.','Se nos va el mes. ¿Brindamos con un yogur?','Gracias por asomarte a este rincón un día más.']
+function letters(i){
+ let today=Math.min(364,dayNum())
+ if(i==null)i=today
+ let body=''
+ if(i>=0&&i<=today){
+ add(s.notes,i)
+ let d=new Date(Date.UTC(2027,0,i+1)),m=d.getUTCMonth()
+ body=card('<strong>'+d.toLocaleDateString('es-ES',{timeZone:'UTC',dateStyle:'long'})+'</strong><p>Noa, '+monthly[m][0].toLowerCase()+monthly[m].slice(1)+'</p><p>'+reasons28[(i*37+11)%100]+'</p><p>'+prompts[d.getUTCDate()-1]+'</p>Tu Yiro ♡')+group(b('Anterior','letters('+(i-1)+')',!i)+b('Última','letters()')+b('Siguiente','letters('+(i+1)+')',i>=today))
+ }else body=card('La primera nota se abre el 1 de enero de 2027 a las 00:00 en Madrid. Hasta entonces, tienes los 100 motivos.')+btn('Abrir los motivos','heart28()')
+ render('365 días contigo',body+'<p>'+s.notes.length+' / 365 leídas · Una cada medianoche, sin caducidad.</p>'+meter(s.notes.length,365)+(today>=0?'<details><summary>Calendario</summary>'+group(Array.from({length:today+1},(_,n)=>b((s.notes.includes(n)?'♥ ':'')+(n+1),'letters('+n+')')).join(''))+'</details>':''))
+}
+function jar(draw=false){
+ const spots=['en la frente','en la mejilla izquierda','en la nariz','en la mano','en la sien','en la mejilla derecha','en la punta de la oreja','en el pelo','en el hombro','en los labios']
+ const moments=['al despertar','antes de darle a buscar partida','al despedirnos','bajo las estrellas','después de una carcajada','mientras esperamos el tren','en mitad de un paseo','con el primer café','al brindar','antes de dormir']
+ const label=n=>'Un beso '+spots[n%10]+' '+moments[Math.floor(n/10)]
+ if(draw&&s.kiss.length<100)add(s.kiss,one(Array.from({length:100},(_,i)=>i).filter(i=>!s.kiss.includes(i))),1)
+ render('Tarro de besos',card('<div class="art30">🫙💕</div>'+(s.kiss.length?label(s.kiss.at(-1)):'Hay cien combinaciones distintas para ti.'))+b('Sacar un beso','jar(true)',s.kiss.length===100)+'<details><summary>Guardados · '+s.kiss.length+'/100</summary>'+s.kiss.map(n=>'<p>♡ '+label(n)+'</p>').join('')+'</details>')
+}
+function date(change=false){
+ if(change){let v=$('#date30').value;if(v&&v!==s.date&&Number.isFinite(Date.parse(v))){s.date=v;s.days=[]}}
+ const time=()=>new Date(s.date).getTime()-Date.now()
+ let text=''
+ if(s.date){
+ let d=madrid();if(!s.days.includes(d)&&time()>0)s.days.push(d)
+ text=card('<div id="clock30">'+(time()>0?fmt(time()):'Ha llegado el día ❤️')+'</div><p>'+new Date(s.date).toLocaleString('es-ES')+'</p>'+(time()>0?'Sorpresa de hoy · '+prompts[(s.days.length-1)%31]:'Ojalá ese primer hola se convierta en una de nuestras historias favoritas.'))
+ }
+ render('Nuestro primer encuentro',text+'<label>Fecha y hora local de este dispositivo<input id="date30" type="datetime-local"></label>'+b('Guardar fecha','date(true)')+'<p>La fecha se guarda solo aquí. Si queréis la misma cuenta atrás, elegid la misma cita en ambos móviles.</p>')
+ $('#date30').value=s.date
+ if(s.date&&time()>0)timer=setInterval(()=>{let el=$('#clock30');if(!el||!box.open)return clearInterval(timer);el.textContent=time()>0?fmt(time()):'Ha llegado el día ❤️'},1000)
+}
+const questions=`Playa|Montaña
+Madrugar|Trasnochar
+Dulce|Salado
+Llamada|Mensajes
+Cine|Sofá y peli
+Gatos|Perros
+Verano|Invierno
+Viaje con ruta|Improvisar
+Abrazos|Besos
+Paseo|Picnic
+Pizza|Hamburguesa
+Chocolate|Vainilla
+Café|Té
+Sushi|Pasta
+Tortilla con cebolla|Sin cebolla
+Cocinar juntos|Pedir a casa
+Desayuno en la cama|Churros fuera
+Helado en cono|Tarrina
+Yogur natural|De fresa
+Compartir postre|Uno para cada uno
+Cooperativo|Competitivo
+TFT|ARAM
+Jugar ADC|Jugar support
+Historia|Mundo abierto
+Explorar|Completar misiones
+Mando|Teclado y ratón
+Jugar para ganar|Probar algo absurdo
+Puzles|Combate
+Coleccionar mascotas|Decorar la casa
+Una más|A dormir
+Escapada en coche|Viaje en tren
+Cabaña|Hotel
+Museo|Parque de atracciones
+Pueblo|Gran ciudad
+Ver amanecer|Ver atardecer
+Ventana|Pasillo
+Mar|Piscina
+Visitar Japón|Visitar Italia
+Ruta por el norte|Ruta por el sur
+Música en carretera|Charlar en el coche
+Carta a mano|Audio sorpresa
+Una rosa|Una planta
+Regalo sorpresa|Elegirlo juntos
+Cumpleaños tranquilo|Fiesta sorpresa
+Muchas fotos|Un vídeo
+Planear la cita|Que me sorprendan
+Cena elegante|Bocata con vistas
+Primer saludo con abrazo|Sonrisa y un hola
+Bailar en casa|Karaoke
+Recordar fechas|Celebrar por sorpresa
+Dormir con manta|Edredón
+Habitación fresca|Calentita
+Luz cálida|Luces de colores
+Ordenarlo todo|Desorden organizado
+Cama junto a la ventana|Junto a la puerta
+Ducha al despertar|Antes de dormir
+Domingo fuera|Domingo en casa
+Plantas|Estanterías de libros
+Cocina grande|Salón enorme
+Terraza|Jardín
+Comedia|Terror
+Serie corta|Saga larga
+Fantasía|Ciencia ficción
+Versión original|Doblaje
+Palomitas dulces|Saladas
+Final feliz|Final sorpresa
+Maratón|Un capítulo diario
+Repetir favorita|Descubrir otra
+Concierto|Festival
+Cantar|Bailar
+Volar|Teletransportarse
+Hablar con animales|Entender todos los idiomas
+Viajar al futuro|Visitar el pasado
+Vivir en el espacio|Bajo el mar
+Tener un dragón|Un unicornio
+Magia de fuego|Magia de hielo
+Ser detective|Ser explorador
+Robot de cocina|Robot de limpieza
+Tener más tiempo|Más energía
+Ganar siempre|Aprender cualquier habilidad
+Cuando estoy triste prefiero hablar|Prefiero compañía en silencio
+Si hay un problema prefiero pensarlo|Prefiero comentarlo al momento
+Buenas noches por audio|Por escrito
+Planes entre semana|Fin de semana
+Recibir un meme|Una canción
+Dar consejos|Escuchar
+Apodo cariñoso|Mi nombre
+Sorpresas grandes|Detalles frecuentes
+Bromas internas|Historias largas
+Tardes en llamada|Llamadas cortas y frecuentes
+Doce uvas|Doce gominolas
+Campanadas en casa|En la plaza
+Vestirse elegante|Pijama
+Brindis con burbujas|Chocolate caliente
+Propósitos escritos|Improvisar el año
+Fuegos artificiales|Cielo estrellado
+Muñeco de nieve|Guerra de bolas
+Foto con Squirtle|Foto haciendo el idiota
+Primer plan de enero fuera|Primera tarde de juegos
+Guardar una carta para diciembre|Abrirla ahora`.split('\n').map(l=>l.split('|'))
+let peer=''
+function quiz(n,choice){
+ if(n==null){n=s.answers.findIndex(x=>x==null);if(n<0)n=Math.min(99,s.answers.length)}
+ if(choice!=null){if(s.answers[n]==null)s.xp++;s.answers[n]=choice;n=Math.min(99,n+1)}
+
+ const count=s.answers.filter(x=>x!=null).length,common=questions.map((_,j)=>j).filter(j=>s.answers[j]!=null&&/[01]/.test(peer[j]||'')),same=common.filter(j=>+peer[j]===s.answers[j])
+ let report=peer?card(common.length?'Coincidís en '+same.length+' de '+common.length+' respuestas comunes. Es un juego para conoceros.':'Elige tus respuestas y luego compara.'):''
+ if(common.length)report+='<details><summary>Comparar elecciones</summary>'+common.map(j=>'<p>'+(j+1)+' · Tú: '+questions[j][s.answers[j]]+'<br>Tu pareja: '+questions[j][+peer[j]]+'</p>').join('')+'</details>'
+ render('¿En qué coincidimos?',meter(count,100)+'<p>'+count+' / 100 respondidas</p>'+card('Pregunta '+(n+1)+' · ¿Qué prefieres?<div class="duo">'+questions[n].map((x,j)=>'<button class="'+(s.answers[n]===j?'sel30':'')+'" onclick="feria.quiz('+n+','+j+')">'+x+'</button>').join('')+'</div>')+group(b('Anterior','quiz('+(n-1)+')',!n)+b('Saltar','quiz('+(n+1)+')',n===99))+report+'<p>Contesta desde tu navegador habitual. Quien tenga tu enlace podrá ver tus elecciones. Puedes compartirlo aunque falten respuestas.</p>'+b('Copiar mis respuestas','shareQuiz()',!count)+'<div id="quiz30"></div>')
+}
+async function shareQuiz(){
+ const bits=questions.map((_,i)=>s.answers[i]??'x').join('')
+ const url=location.origin+location.pathname+'?v=feria27#duo='+bits,el=$('#quiz30')
+ try{await navigator.clipboard.writeText(url);el.textContent='Copiado. Pega el enlace en vuestro chat.'}
+ catch{el.innerHTML='<input readonly aria-label="Enlace para comparar">';el.firstChild.value=url;el.firstChild.select()}
+}
+function compare(){
+ const bits=location.hash.slice(5)
+ if(location.hash.startsWith('#duo=')&&/^[01x]{100}$/.test(bits)){peer=bits;quiz()}
+}
+let urls=[]
+function data30(mode,action){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('noa-album-2027',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('photos',{keyPath:'id',autoIncrement:true})
+ req.onerror=()=>reject(req.error)
+ req.onsuccess=()=>{let db=req.result,t=db.transaction('photos',mode),r=action(t.objectStore('photos'));t.oncomplete=()=>{db.close();resolve(r.result)};t.onabort=()=>{db.close();reject(t.error)}}
+ })
+}
+async function album(){
+ urls.forEach(x=>URL.revokeObjectURL(x));urls=[]
+ render('Nuestro álbum','<p>Las fotos se guardan en este navegador. No se envían a nadie. Conserva los originales si borras los datos del navegador.</p><input type="file" id="photo30" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Escoger foto"><textarea maxlength="500" id="caption30" placeholder="¿Qué pasó ese día?"></textarea>'+b('Guardar recuerdo','photo()')+'<p id="status30" role="status"></p><div id="gallery30"></div>')
+ let el=$('#gallery30')
+ try{
+ let rows=await data30('readonly',x=>x.getAll())
+ if(!el.isConnected)return
+ el.innerHTML=rows.reverse().map(x=>{
+ let url=x.file?URL.createObjectURL(x.file):''
+ if(url)urls.push(url)
+ return card((url?'<img loading="lazy" alt="Foto del recuerdo" src="'+url+'">':'')+'<p>'+esc(x.caption)+'</p>'+esc(x.day)+' '+b('Quitar','removePhoto('+x.id+')'))
+ }).join('')||'Aquí aparecerá vuestro primer recuerdo.'
+ }catch{el.textContent='El navegador no permite abrir el álbum local.'}
+}
+async function photo(){
+ const file=$('#photo30').files[0]||null,caption=$('#caption30').value.trim(),el=$('#status30')
+ if(!file&&!caption){el.textContent='Añade una foto o escribe un recuerdo.';return}
+ if(file&&(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)||file.size>15000000)){el.textContent='Elige JPG, PNG, GIF o WebP de hasta 15 MB.';return}
+ try{await data30('readwrite',x=>x.add({file,caption,day:madrid()}));if(el.isConnected)album()}catch{el.textContent='No se ha podido guardar. Comprueba el espacio disponible.'}
+}
+async function removePhoto(id){
+ if(!confirm('¿Quitar este recuerdo del álbum de este navegador?'))return
+ try{await data30('readwrite',x=>x.delete(id));album()}catch{$('#status30').textContent='No se pudo quitar el recuerdo.'}
+}
+function start(){if(location.hash==='#feria')hub();else compare()}
+window.addEventListener('hashchange',start)
+start()
+return {hub,secret,pass,claw,rerack,move,merge,dungeon,garden:(i,k)=>grow(false,i,k),nest:(i,k)=>grow(true,i,k),stories,future,letters,jar,date,quiz,shareQuiz,album,photo,removePhoto}
+})()
+
 </script></html>
