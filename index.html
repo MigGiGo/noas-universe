@@ -1034,7 +1034,7 @@ function hub(){
  const links=[
  ['🧸 La grúa',s.prizes.length+'/50 peluches','claw()'],['⚔️ Torre de niebla','Combate por turnos','dungeon()'],['🫧 Fusionar','Récord · '+s.top,'merge()'],['🏆 Pase gratuito',s.claimed+'/100 premios','pass()'],
  ['🌱 Invernadero',s.flowers.length+'/12 flores','garden()'],['🥚 Nido de estrellas',s.pets.length+'/12 criaturas','nest()'],
- ['🛋 Si estuviera ahí','7 escenas · '+s.scenes.length+'/28 finales','stories()'],['🔮 El futuro','Postales imaginadas','future()'],['💌 365 días',s.notes.length+' cartas leídas','letters()'],['💋 Tarro de besos',s.kiss.length+'/100','jar()'],['📆 Primera cita','Cuenta atrás y sorpresas','date()'],['📷 Nuestro álbum','Fotos y recuerdos locales','album()'],['💞 ¿Coincidimos?',s.answers.filter(x=>x!=null).length+'/100 elecciones','quiz()']]
+ ['🛋 Si estuviera ahí','7 escenas · '+s.scenes.length+'/28 finales','stories()'],['🔮 El futuro','Postales imaginadas','future()'],['💌 365 días',s.notes.length+' cartas leídas','letters()'],['💋 Tarro de besos',s.kiss.length+'/100','jar()'],['📆 Primera cita','3 de enero de 2027','date()'],['📷 Nuestro álbum','Fotos y recuerdos locales','album()'],['💞 ¿Coincidimos?',s.answers.filter(x=>x!=null).length+'/100 elecciones','quiz()']]
  render('La feria de los dos','<div class="hero30"><small>Yiro × Noa　·　2027</small><p>Dos entradas, por favor. La tortuga viene en brazos.</p>'+b('✧','secret()')+'　'+['🎡','🌷','🐚','🦋','🪷','🦊','🌠','🪐','👑','💎','💖'][s.skin]+'</div>'+[0,4,6].map((n,i)=>'<h3>'+['Luces de feria','Rincón tranquilo','Para los dos'][i]+'</h3><div class="duo">'+links.slice(n,[4,6,13][i]).map(x=>tile(...x)).join('')+'</div>').join(''),true)
 }
 function secret(open=false){render('Un secreto',card(open?'Que pudiera atravesar la pantalla y estar contigo. ❤️':b('¿Sabes qué es lo único que le falta a este universo para ser perfecto?','secret(true)')))}
@@ -1190,16 +1190,17 @@ function jar(draw=false){
  render('Tarro de besos',card('<div class="art30">🫙💕</div>'+(s.kiss.length?label(s.kiss.at(-1)):'Hay cien combinaciones distintas para ti.'))+b('Sacar un beso','jar(true)',s.kiss.length===100)+'<details><summary>Guardados · '+s.kiss.length+'/100</summary>'+s.kiss.map(n=>'<p>♡ '+label(n)+'</p>').join('')+'</details>')
 }
 function date(change=false){
- if(change){let v=$('#date30').value;if(v&&v!==s.date&&Number.isFinite(Date.parse(v))){s.date=v;s.days=[]}}
- const time=()=>new Date(s.date).getTime()-Date.now()
- let text=''
- if(s.date){
- let d=madrid();if(!s.days.includes(d)&&time()>0)s.days.push(d)
- text=card('<div id="clock30">'+(time()>0?fmt(time()):'Ha llegado el día ❤️')+'</div><p>'+new Date(s.date).toLocaleString('es-ES')+'</p>'+(time()>0?'Sorpresa de hoy · '+prompts[(s.days.length-1)%31]:'Ojalá ese primer hola se convierta en una de nuestras historias favoritas.'))
- }
- render('Nuestro primer encuentro',text+'<label>Fecha y hora local de este dispositivo<input id="date30" type="datetime-local"></label>'+b('Guardar fecha','date(true)')+'<p>La fecha se guarda solo aquí. Si queréis la misma cuenta atrás, elegid la misma cita en ambos móviles.</p>')
- $('#date30').value=s.date
- if(s.date&&time()>0)timer=setInterval(()=>{let el=$('#clock30');if(!el||!box.open)return clearInterval(timer);el.textContent=time()>0?fmt(time()):'Ha llegado el día ❤️'},1000)
+ const day='2027-01-03'
+ if(change){const h=$('#date30').value,v=h?day+'T'+h:'';if(v!==s.date){s.date=v;s.days=[]}}
+ const custom=!!s.date&&Number.isFinite(Date.parse(s.date))&&s.date.startsWith(day)
+ const time=()=>Date.parse(custom?s.date:day+'T00:00:00+01:00')-Date.now()
+ const d=madrid()
+ if(!s.days.includes(d)&&time()>0)s.days.push(d)
+ const label=custom?new Date(s.date).toLocaleString('es-ES'):'Domingo, 3 de enero de 2027'
+ const text=card('<strong>'+label+'</strong><p id="clock30">'+(time()>0?fmt(time()):'Ha llegado el día ❤️')+'</p>'+(time()>0?'Sorpresa de hoy · '+prompts[(s.days.length-1)%31]:'Ojalá ese primer hola se convierta en una de nuestras historias favoritas.'))
+ render('Nuestro primer encuentro',text+'<p>'+(custom?'Hora personalizada en este dispositivo.':'Contamos hasta que empiece el domingo en Madrid.')+'</p><label>Hora de la cita en este dispositivo (opcional)<input id="date30" type="time"></label>'+b('Guardar hora','date(true)')+'<p>Deja la hora en blanco para contar hasta el inicio del día.</p>')
+ $('#date30').value=custom?s.date.slice(11,16):''
+ if(time()>0)timer=setInterval(()=>{let el=$('#clock30');if(!el||!box.open)return clearInterval(timer);if(time()<=0)return date();el.textContent=fmt(time())},1000)
 }
 const questions=`Playa|Montaña
 Madrugar|Trasnochar
@@ -1354,7 +1355,7 @@ async function removePhoto(id){
  if(!confirm('¿Quitar este recuerdo del álbum de este navegador?'))return
  try{await data30('readwrite',x=>x.delete(id));album()}catch{$('#status30').textContent='No se pudo quitar el recuerdo.'}
 }
-function start(){if(location.hash==='#feria')hub();else compare()}
+function start(){if(location.hash==='#cita')date();else if(location.hash==='#feria')hub();else compare()}
 window.addEventListener('hashchange',start)
 start()
 return {hub,secret,pass,claw,rerack,move,merge,dungeon,garden:(i,k)=>grow(false,i,k),nest:(i,k)=>grow(true,i,k),stories,future,letters,jar,date,quiz,shareQuiz,album,photo,removePhoto}
