@@ -24,7 +24,7 @@ input{padding:10px;width:110px;border-radius:8px;font:inherit}
 @media(max-width:600px){footer{flex-wrap:wrap;justify-content:center;gap:8px}footer button,.tabs button{font-size:12px;padding:10px}.mission{font-size:13px}#progress{font-size:13px}section{padding-top:27svh}h1{font-size:15vw}}
 .logo-star{display:inline-grid;place-items:center;padding:0;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit}.logo-star:focus-visible{outline:2px solid #ffdfa3}.logo-star svg{pointer-events:none}</style><link rel="stylesheet" href="wish.css?v=6"><script src="wish.js?v=12"></script>
 <main><aside></aside><header><b><button type="button" class="logo-star" aria-label="Estrella de Noa" onclick="starGift()"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16"/><ellipse cx="22" cy="22" rx="23" ry="7" transform="rotate(-35 22 22)"/><path fill="#ffe2ae" d="M22 7L25 19L35 22L25 25L22 37L19 25L9 22L19 19Z"/></svg></button>Yiro × Noa</b><nav><button onclick="album()">❖ Colección</button><button id="wallet" onclick="jobs()"></button></nav></header>
-<section><button class="gold" onclick="party()">✦ Nochevieja · 2027</button> <button id="little" onclick="nook()">♡ Un poquito de mí</button><br><button class="gold" onclick="station27()">🚂 El tren de Noa · Jugar</button><h1>Noa's<br><em>Universe</em></h1><p>Para ti, Noa. He escondido 72 sorpresas<br>entre las estrellas. ¿Cuál te tocará hoy?</p><div class="row"><button class="gold" onclick="pull(1)">✦　Tirar ×1</button><button onclick="pull(10)">✧　Tirar ×10</button></div><button id="jobs" onclick="jobs()">▤　Misiones　↗</button> <button id="pity" onclick="guarantee()"></button></section>
+<section><button class="gold" onclick="party()">✦ Nochevieja · 2027</button> <button id="little" onclick="nook()">♡ Un poquito de mí</button><br><button class="gold" onclick="station27()">🚂 El tren de Noa · Jugar</button> <button id="mapBtn" onclick="space28()">🪐 Mapa de planetas</button><h1>Noa's<br><em>Universe</em></h1><p>Para ti, Noa. He escondido 72 sorpresas<br>entre las estrellas. ¿Cuál te tocará hoy?</p><div class="row"><button class="gold" onclick="pull(1)">✦　Tirar ×1</button><button onclick="pull(10)">✧　Tirar ×10</button></div><button id="jobs" onclick="jobs()">▤　Misiones　↗</button> <button id="pity" onclick="guarantee()"></button></section>
 <footer><div id="progress"></div><nav><button id="stock" onclick="inventory()">Inventario</button><button onclick="events()">☾ Eventos</button></nav></footer></main>
 <dialog id="box"><button class="close" aria-label="Cerrar" onclick="box.close()">×</button><article></article></dialog>
 <script>
@@ -564,7 +564,7 @@ function miga(i){
  pet.turn++;pet.stars++;line+=' ✦ +1 lucero'
  if(pet.turn%3===0&&pet.turn<=15){pet.hat=pet.turn/3;line+=' · Nuevo accesorio'}
  }}
- cozy('Squirtle',room27('<svg viewBox="0 0 240 266" role="img" aria-label="El Squirtle de Noa con los brazos levantados"><defs><radialGradient id="plush" cx=".35" cy=".25" r=".8"><stop stop-color="#b6e8ed"/><stop offset=".74" stop-color="#72c2d0"/><stop offset="1" stop-color="#4894a8"/></radialGradient></defs><ellipse cx="120" cy="248" rx="92" ry="11" fill="#201437" opacity=".6"/><g stroke="#40899a" stroke-width="2" fill="url(#plush)"><ellipse cx="120" cy="224" rx="44" ry="31"/><ellipse cx="120" cy="171" rx="69" ry="67" fill="#ffdfa1" stroke="#fff1d7" stroke-width="8"/><path d="M66 141L83 170L68 210M174 141L157 170L173 210M83 170H157M120 129V218M90 228L120 218L150 228" fill="none" stroke="#896743"/><path d="M81 134Q55 98 37 100Q28 85 23 105Q8 113 22 137Q34 161 59 162Q77 155 81 134M159 134Q185 98 203 100Q212 85 217 105Q232 113 218 137Q206 161 181 162Q163 155 159 134"/><path d="M47 111Q54 30 120 30Q186 30 193 111Q193 142 120 140Q47 140 47 111Z"/><rect x="36" y="188" width="57" height="62" rx="23" transform="rotate(12 65 219)"/><rect x="147" y="188" width="57" height="62" rx="23" transform="rotate(-12 175 219)"/></g>'+[84,156].map(x=>'<g transform="translate('+x+' 79)">'+(pet.sleep?'<path d="M-11 0Q0 10 11 0" fill="none" stroke="#27243c" stroke-width="3"/>':'<path d="M-10 15Q-11 -19 0 -19Q11 -19 10 15Z" fill="#251e30"/><path d="M-8 12V2Q0 12 8 2V12Z" fill="#cf394a"/><ellipse cy="-10" rx="5" ry="7" fill="white"/>')+'</g>').join('')+'<path d="M65 103Q84 108 104 113L120 120L136 113Q156 108 175 103M108 99l2 4m22-4l-2 4" stroke="#274155" stroke-width="2" fill="none" stroke-linecap="round"/><text x="96" y="42" font-size="40">'+hats[pet.hat]+'</text><text x="18" y="63" fill="#ffd994">'+(pet.sleep?'z z z':'♡')+'</text></svg>')+habitat27()+'<p>'+line+'</p><strong>✦ '+pet.stars+' luceros · '+Math.min(5,Math.floor(pet.turn/3))+'/5 accesorios</strong>',duo(['🍓 Merienda','♡ Mimos',pet.sleep?'Despertar':'Dormir','Cambiar look'],'miga')+btn('Decorar','market27()')+btn('Estación','station27()')+btn('Ir al gacha','postcards()'))
+ cozy('Squirtle',room27('<svg viewBox="0 0 240 266" role="img" aria-label="El Squirtle de Noa con los brazos levantados"><defs><radialGradient id="plush" cx=".35" cy=".25" r=".8"><stop stop-color="#b6e8ed"/><stop offset=".74" stop-color="#72c2d0"/><stop offset="1" stop-color="#4894a8"/></radialGradient></defs><ellipse cx="120" cy="248" rx="92" ry="11" fill="#201437" opacity=".6"/><g stroke="#40899a" stroke-width="2" fill="url(#plush)"><ellipse cx="120" cy="224" rx="44" ry="31"/><ellipse cx="120" cy="171" rx="69" ry="67" fill="#ffdfa1" stroke="#fff1d7" stroke-width="8"/><path d="M66 141L83 170L68 210M174 141L157 170L173 210M83 170H157M120 129V218M90 228L120 218L150 228" fill="none" stroke="#896743"/><path d="M81 134Q55 98 37 100Q28 85 23 105Q8 113 22 137Q34 161 59 162Q77 155 81 134M159 134Q185 98 203 100Q212 85 217 105Q232 113 218 137Q206 161 181 162Q163 155 159 134"/><path d="M47 111Q54 30 120 30Q186 30 193 111Q193 142 120 140Q47 140 47 111Z"/><rect x="36" y="188" width="57" height="62" rx="23" transform="rotate(12 65 219)"/><rect x="147" y="188" width="57" height="62" rx="23" transform="rotate(-12 175 219)"/></g>'+[84,156].map(x=>'<g transform="translate('+x+' 79)">'+(pet.sleep?'<path d="M-11 0Q0 10 11 0" fill="none" stroke="#27243c" stroke-width="3"/>':'<path d="M-10 15Q-11 -19 0 -19Q11 -19 10 15Z" fill="#251e30"/><path d="M-8 12V2Q0 12 8 2V12Z" fill="#cf394a"/><ellipse cy="-10" rx="5" ry="7" fill="white"/>')+'</g>').join('')+'<path d="M65 103Q84 108 104 113L120 120L136 113Q156 108 175 103M108 99l2 4m22-4l-2 4" stroke="#274155" stroke-width="2" fill="none" stroke-linecap="round"/><text x="96" y="42" font-size="40">'+hats[pet.hat]+'</text><text x="18" y="63" fill="#ffd994">'+(pet.sleep?'z z z':'♡')+'</text></svg>')+habitat27()+'<p>'+line+'</p><strong>✦ '+pet.stars+' luceros · '+Math.min(5,Math.floor(pet.turn/3))+'/5 accesorios</strong>',duo(['🍓 Merienda','♡ Mimos',pet.sleep?'Despertar':'Dormir','Cambiar look'],'miga')+btn('Expediciones','sail28()')+btn('Decorar','market27()')+btn('Estación','station27()')+btn('Ir al gacha','postcards()'))
 }
 const souvenirs=['🌙 Una llamada hasta las tantas','🍇 La uva que se escapó','🎧 Tu voz en mis cascos','🐢 Un abrazo de guardia','🎮 Una última partida','🚚 Copiloto de madrugada','🌠 Un deseo de mayo','🍿 La peli que no terminamos','💌 El primer hola','🎆 Nuestra primera Nochevieja','🌌 Dos cielos, una hora','💜 El abrazo pendiente']
 function postcards(draw=false){
@@ -610,7 +610,7 @@ function view27(title,html,home=false){
 }
 function station27(){
  view27('El último tren de diciembre','<div class="scene">🚂　✧ ･ ﾟ　☾　 ﾟ ･ ✧<p>Noa, hay dos billetes a tu nombre. Uno es para ti. El otro tiene una huella de tortuga y restos de yogur.</p>Entra donde quieras y vuelve cuando te apetezca. Tu partida se guarda en este navegador.</div>'+
- route27('✉ El tren de las 23:59',trip.path.length+'/20 capítulos · '+trip.ends.length+'/3 finales','novel27()')+
+ route27('🪐 Mapa de planetas','Expediciones, pesca, restaurante y 100 motivos','space28()')+route27('✉ El tren de las 23:59',trip.path.length+'/20 capítulos · '+trip.ends.length+'/3 finales','novel27()')+
  route27('🗝 El reloj de la estación',trip.door+'/30 puertas · pistas y soluciones','lock27()')+
  route27('✧ Enciende el cielo','Puzles infinitos · '+trip.round+' resueltos','lights27()')+
  route27('🐢 La habitación de Squirtle','Comida, mimos, descanso y decoración','miga()')+
@@ -792,4 +792,107 @@ function refresh27(){
 }
 setInterval(refresh27,1000)
 if(typeof location!=="undefined"&&location.hash==="#tren")station27()
+</script><style>
+.orbits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.orbits button{border-radius:20px;min-width:0;background:linear-gradient(145deg,#42355d77,#121534);font-size:15px}
+.orbits i{display:block;width:52px;height:52px;transform:none;border-radius:50%;margin:5px auto 12px;background:radial-gradient(circle at 30% 23%,#fff7dd,var(--h) 32%,#211744 87%);box-shadow:0 0 24px #d695fa35;position:relative}
+.orbits i:after{content:"";position:absolute;inset:17px -10px;border:2px solid #ffedcaa8;border-top-color:transparent;border-radius:50%;transform:rotate(-20deg)}
+.orbits span{display:block;color:#dbcaea;font:13px system-ui;margin-top:5px}
+.lagoon{background:linear-gradient(#2c205a,#73609d 37%,#a2eee3 38%,#276a89 42%,#112344);border-radius:18px;text-align:center;padding:12px;line-height:2;min-height:145px;margin-bottom:12px}
+.lagoon div{font-size:25px;letter-spacing:5px}
+.voy .platter{font-size:25px;background:#15102e;border-radius:16px;padding:12px;min-height:56px;margin:10px 0}
+.voy .duo button{padding:10px 4px}
+.voy .bookmarks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.voy .bookmarks button{padding:10px 0;font-size:13px}
+#mapBtn{margin:5px 0}
+</style>
+<script>
+const reasons28=["Porque desde aquel mayo tengo a alguien a quien quiero contarle hasta las tonterías del día.","Porque me hace ilusión ver tu nombre en la pantalla.","Porque tu voz ya me suena a estar en casa.","Porque me gusta cómo dices \"hola\" al entrar en llamada.","Porque a veces me río en mitad de la ruta solo de pensar en cómo me vas a contestar.","Porque me hace feliz haberte conocido en una época en la que ni sabía que te estaba buscando.","Porque hay días normales que recuerdo por una conversación contigo.","Porque me gusta tener una historia que empieza con un mensaje.","Porque si volviera a aquel mayo, volvería a hablarte.","Porque me has dado ganas de escribirte cien motivos y aquí sigo, por el décimo.","Porque me encanta oírte reír por los cascos.","Porque cuando te ríes de una tontería mía me entran ganas de hacer otra peor.","Porque me hace gracia imaginar tu cara al leer esto.","Porque eres la primera persona a la que quiero mandarle un meme que me hace mucha gracia.","Porque hasta una mala partida puede acabar en una buena anécdota contigo.","Porque contigo me sale hacer el idiota sin ensayar.","Porque me encanta cuando intentamos ponernos serios y no hay manera.","Porque me gusta que tengamos bromas que tendría que explicar durante veinte minutos a cualquier otra persona.","Porque ya no puedo ver una tortuga sin pensar en ti.","Porque nadie más conseguiría que le montase un restaurante a un peluche.","Porque me encanta escucharte explicar por qué quieres a un personaje.","Porque tu ilusión se me pega incluso cuando no entiendo la mitad de las habilidades.","Porque eres mi dúo favorito hasta en la pantalla de derrota.","Porque me hace ilusión que tengamos un próximo juego pendiente.","Porque me gusta más preguntarte qué te apetece jugar que abrir el juego.","Porque jugar contigo es una de mis formas favoritas de pasar una tarde.","Porque a tu lado hasta esperar en cola tiene su gracia.","Porque me acuerdo de aquella carta repetida tres veces y todavía me río.","Porque si mi vida tuviera un inventario, guardaría ahí nuestras primeras partidas.","Porque después de tantos juegos juntos, sigo queriendo una más.","Porque podemos estar en llamada cada uno a lo suyo.","Porque me gusta cuando empezamos hablando de un tema y acabamos a kilómetros de él.","Porque me interesa saber qué tal has dormido.","Porque me gusta conocer esos detalles tuyos que no salen en una presentación.","Porque me haces pensar en cosas que yo habría pasado por alto.","Porque me dan ganas de aprender a escucharte mejor.","Porque me importa lo que piensas incluso cuando lo ves distinto a mí.","Porque quiero que me cuentes tanto las noticias grandes como lo que has merendado.","Porque me gusta que una conversación nuestra pueda durar toda una tarde.","Porque tu compañía también me gusta cuando se nos acaban los temas.","Porque me sale buscar formas de hacerte sonreír.","Porque contigo estoy aprendiendo a preguntar antes de dar por hecho lo que necesitas.","Porque me gusta poder decirte que estoy nervioso.","Porque cuando no nos entendemos me siguen importando tus razones.","Porque me apetece cuidar lo que estamos construyendo.","Porque me hace ilusión conocerte también en tus días tranquilos.","Porque no tienes que estar animada para que me apetezca pasar tiempo contigo.","Porque me gusta que me digas lo que te apetece de verdad.","Porque quiero que tengamos confianza para decirnos \"hoy necesito un ratito\".","Porque hasta aquí, a mitad de la lista, me siguen quedando cosas por decirte.","Porque me hace ilusión imaginar el primer segundo en el que nos veamos.","Porque contigo hasta un simple \"hola\" me pone nervioso.","Porque quiero descubrir qué cara pones justo antes de soltar una carcajada.","Porque me muero de ganas de escuchar tu voz sin auriculares.","Porque imaginarme abriendo los brazos para recibirte me hace sonreír.","Porque me apetece caminar a tu lado sin tener que elegir destino.","Porque quiero saber qué canción pondrías primero en mi coche.","Porque ya tengo curiosidad por saber quién saldrá peor en nuestra primera foto.","Porque tengo ganas de compartir contigo el último trozo de algo rico.","Porque pensar en el primer abrazo me deja un poco sin palabras.","Porque me ilusiona imaginar una mañana de domingo contigo.","Porque contigo me apetecen planes tan sencillos como comprar el desayuno.","Porque elegir una peli contigo ya me parece un plan.","Porque quiero descubrir qué sitio eliges en el sofá.","Porque me hace gracia imaginarte intentando despertarme después de siete alarmas.","Porque contigo me entran ganas de cocinar algo aunque salga regular.","Porque quiero saber qué canciones te sabes de principio a fin.","Porque me apetece conocer tus rincones favoritos.","Porque pienso en un paseo bajo la lluvia y me acuerdo de ti.","Porque me encantaría que un día tengamos una cafetería que llamemos \"la de siempre\".","Porque me inspiras a inventarme mundos enteros.","Porque me gusta dejarte mensajes escondidos para que los encuentres por sorpresa.","Porque me hace ilusión pensar qué nombre le pondrías a una estrella.","Porque una foto de tu Squirtle me dio ideas para toda una habitación.","Porque eres el motivo de que ahora haya un tren de las 23:59 en mi cabeza.","Porque me gusta hacerte regalos que llevan un poquito de mi tiempo dentro.","Porque inventarme un diálogo entre tú y una tortuga me alegra la tarde.","Porque contigo una uva puede guardar una carta.","Porque quiero seguir llenando este universo de cosas que solo entendamos nosotros.","Porque de todas las pantallas que hemos compartido, mi parte favorita siempre has sido tú.","Porque me gusta pensar que esta noche miramos el mismo reloj.","Porque nuestro primer Año Nuevo juntos me hace una ilusión tremenda.","Porque cuando pienso en lo bonito de 2026 apareces tú.","Porque ahora mayo tiene un significado especial para mí.","Porque tengo ganas de saber qué recordaremos de esta noche dentro de un año.","Porque me ilusiona estrenar contigo un calendario entero.","Porque me apetece que hagamos planes y que algunos nos salgan al revés.","Porque quiero celebrar contigo esas pequeñas victorias que casi nadie ve.","Porque me gustaría guardar una foto de cada aventura nuestra.","Porque cuando pienso en enero, pienso en las ganas que tengo de verte.","Porque me gusta decir tu nombre.","Porque si me pasa algo gracioso, empiezo a contártelo mentalmente antes de llegar a casa.","Porque me encanta la idea de que estés leyendo esto con Squirtle cerca.","Porque me gustaría que pudieras verte un ratito como te veo yo.","Porque hay muchas cosas tuyas que todavía quiero descubrir.","Porque incluso después de un día entero en llamada me hace ilusión la próxima.","Porque me nace hacerte un hueco en mis planes.","Porque me gusta quién soy cuando me siento a gusto contigo.","Porque puedo imaginar cien maneras de decirte lo mismo y aun así ponerme nervioso al hacerlo.","Porque eres tú, Noa. Y qué suerte la mía que aquel día de mayo nos diera por hablar. Te quiero. ❤️"]
+const orbit=trip.orbit??={seen:[],fav:[],page:0,fish:{},zone:0,trip:null,loot:[],served:0,plate:[],stock:Array(6).fill(3),kitchen:0,catchCount:0,logs:[]}
+const pick28=list=>list[Math.floor(Math.random()*list.length)]
+function panel28(title,body){
+ view27(title,body+'<p></p>'+btn('✧ Mapa de planetas','space28()'))
+}
+function space28(){
+ let xp=orbit.seen.length+orbit.catchCount*2+orbit.served*3+orbit.loot.length*5
+ const places=[['Hogar','Squirtle y expediciones','#ec9b75','home28()'],['Naturaleza','Pesca y acuario','#57d6c6','lake28()'],['Cocina','Restaurante','#f7bc4c','chef28()'],['Corazón',orbit.seen.length+'/100 motivos','#ee79af','heart28()'],['Arcade','Juegos y tren','#9787ff','station27()'],['Deseos','Gacha y postales','#6fbee6','wishes28()'],['Nochevieja','Uvas y cartas','#ff966c','party()'],['Mi rincón','Sobres y Mini Yiro','#be80dd','nook()']]
+ view27('El universo de Noa','<div class="scene">Nivel '+(1+Math.floor(xp/25))+'　·　'+xp+' XP<progress max="25" value="'+xp%25+'"></progress>Explora a tu ritmo. Leer, pescar, servir platos y viajar suman experiencia.</div><div class="orbits">'+places.map(([name,sub,h,go])=>'<button onclick="'+go+'"><i style="--h:'+h+'"></i>'+name+'<span>'+sub+'</span></button>').join('')+'</div>'+btn('Volver a la portada','box.close()'),true)
+}
+function wishes28(){panel28('Deseos',route27('Cartas de siempre','Volver a la portada para tirar','box.close()')+route27('Postales de medianoche','Usa luceros','postcards()')+route27('Colección','Abrir el álbum','album()'))}
+function home28(){panel28('Hogar',route27('Cuidar a Squirtle','Comida, descanso y mimos','miga()')+route27('Expediciones',orbit.trip?'Ver viaje en curso':'5, 15 o 30 minutos','sail28()')+route27('Mercadillo','Decora la habitación','market27()'))}
+function heart28(n){
+ if(n!=null){orbit.page=n;if(!orbit.seen.includes(n))orbit.seen.push(n)}
+ let j=orbit.page,opened=orbit.seen.includes(j),left=reasons28.map((_,i)=>i).filter(i=>!orbit.seen.includes(i))
+ panel28('100 motivos por los que te quiero','<progress max="100" value="'+orbit.seen.length+'"></progress><p>'+orbit.seen.length+' leídos · '+orbit.fav.length+' favoritos</p><div class="scene"><strong>♡　'+(j+1)+' / 100</strong><p>'+(opened?reasons28[j]:'Noa, te he escrito cien notitas. Empieza por la primera o deja que la suerte elija una.')+'</p>'+(opened?btn(orbit.fav.includes(j)?'♥ Quitar de favoritos':'♡ Guardar en favoritos','fav28()'):btn('Leer el primero','heart28(0)'))+'</div><div class="duo">'+btn('← Anterior','heart28('+(j-1)+')',!j)+btn('Siguiente →','heart28('+(j+1)+')',j===99)+'</div>'+btn(left.length?'Uno nuevo al azar':'Releer al azar','heart28('+pick28(left.length?left:orbit.seen)+')')+'<details><summary>♥ Mis favoritos</summary>'+orbit.fav.map(i=>btn('♥ '+(i+1),'heart28('+i+')')).join(' ')+'</details><details><summary>Los cien sobres</summary><div class="bookmarks">'+reasons28.map((_,i)=>btn((orbit.seen.includes(i)?'✓ ':'')+(i+1),'heart28('+i+')')).join('')+'</div></details>')
+}
+function fav28(){let j=orbit.page;orbit.fav=orbit.fav.includes(j)?orbit.fav.filter(x=>x!==j):orbit.fav.concat(j);heart28(j)}
+const islands28=[['🏝 Isla del primer hola',5,4,'Una concha que dice hola','Un billete de mayo','Una estrella de arena'],['🌋 Monte de las risas',15,10,'Una piedra con hipo','Un eco de Discord','La cuchara del revisor'],['🌙 Faro de medianoche',30,20,'Una uva de cristal','Un abrazo embotellado','Una foto de la Luna']]
+function sail28(i){
+ let t=orbit.trip,news=''
+ if(!t&&islands28[i]){
+ t=orbit.trip={id:i,until:Date.now()+islands28[i][1]*60000}
+ }
+ if(t&&i===-1&&Date.now()>=t.until){
+ let [name,min,reward,...pool]=islands28[t.id],fresh=pool.filter(x=>!orbit.loot.includes(x)),item=pick28(fresh.length?fresh:pool)
+ if(fresh.length)orbit.loot.push(item)
+ trip.coins+=reward;orbit.stock=orbit.stock.map(x=>x+1)
+ news='Squirtle ha traído «'+item+'», '+reward+' monedas y un ingrediente de cada tipo.'
+ orbit.logs.unshift(news);orbit.logs.length=Math.min(orbit.logs.length,6);t=orbit.trip=null
+ }
+ panel28('Expediciones',t?'<div class="scene">🐢　･ ﾟ ✧　🚢<p>'+islands28[t.id][0]+'</p><div id="return28"></div></div><p>Puedes cerrar la página. Vuelve en este navegador para recoger el tesoro.</p>':(news?'<div class="scene">'+news+'</div>':'<p>Una ruta cada vez. Squirtle vuelve aunque cierres la página. No hace falta esperar aquí.</p>')+islands28.map(([name,min,reward],j)=>route27(name,min+' minutos · '+reward+' monedas + ingredientes y un tesoro','sail28('+j+')')).join('')+'<details open><summary>Tesoros · '+orbit.loot.length+'/9</summary>'+orbit.loot.join(' ✦ ')+'</details><details><summary>Diario de viaje</summary>'+orbit.logs.map(x=>'<p>'+x+'</p>').join('')+'</details>')
+ clock28()
+}
+function clock28(){
+ let el=$('#return28'),t=orbit.trip
+ if(!el||!t)return
+ let n=Math.ceil((t.until-Date.now())/1000)
+ if(n>0)el.textContent='Vuelve en '+Math.floor(n/60)+':'+pad(n%60)
+ else if(!el.querySelector('button'))el.innerHTML=btn('Recoger el tesoro','sail28(-1)')
+}
+setInterval(clock28,1000)
+const sea28=['Bahía de mayo','Arrecife de cristal','Fosa lunar']
+const fauna28=['Sardina chispita','Pez pompa','Caballito de miel','Pulpo de tinta rosa','Ballena de nube','Carpa de coral','Pez limón','Raya de seda','Medusa de ópalo','Dragón de cristal','Pez de medianoche','Calamar cometa','Pez linterna','Tiburón violeta','Ballena de los deseos']
+function lake28(note=''){
+ let z=orbit.zone,ids=Object.keys(orbit.fish).map(Number)
+ panel28('Pesca estelar','<div class="lagoon">✧　　☾　　 ✧<br>〰 〰 〰 〰 〰<div>'+ids.slice(-7).map(i=>['🐟','🐠','🐡','🪼','🐋'][i%5]).join('')+'</div></div>'+duo(sea28,'zone28',[z])+'<div class="scene" id="water28">'+(note||'Lanza la caña. Cuando pique algo, elige una boya dorada antes de que cambie de sitio.')+'</div><p>'+btn('🎣 Lanzar en '+sea28[z],'cast28(this)')+'</p>'+btn('Pesca tranquila · sin reloj','catch28(false)')+'<p>Acierta para mejorar la rareza y ganar una moneda extra. Siempre pescas algo.</p><details open><summary>Acuario · '+ids.length+'/15 especies · '+orbit.catchCount+' capturas</summary>'+fauna28.map((x,i)=>(i%5===0?'<p><strong>'+sea28[i/5]+'</strong></p>':'')+'<div>'+('★'.repeat(i%5+1))+' · '+(orbit.fish[i]?x+' ×'+orbit.fish[i]:'???')+'</div>').join('')+'</details>')
+}
+function zone28(i){orbit.zone=i;lake28()}
+function cast28(b){
+ b.disabled=true
+ const el=$('#water28');el.textContent='La boya se mueve…'
+ setTimeout(()=>{
+ if(!el.isConnected||!box.open)return
+ let pos=Math.floor(Math.random()*5)
+ function move(){el.innerHTML='¡Ha picado!<div class="starsMap">'+Array.from({length:5},(_,i)=>'<button aria-label="'+(pos===i?'Dorada':'Azul')+'" onclick="catch28('+(pos===i)+')">'+(pos===i?'🟡':'🔵')+'</button>').join('')+'</div>';pos=(pos+1)%5}
+ move();let timer=setInterval(()=>{if(!el.isConnected||!box.open)clearInterval(timer);else move()},1100)
+ },850)
+}
+function catch28(hit){
+ const r=Math.random(),rank=hit?(r<.18?4:r<.46?3:r<.76?2:1):(r<.05?4:r<.15?3:r<.32?2:r<.62?1:0)
+ let id=orbit.zone*5+rank,n=1+rank+Number(hit)
+ orbit.fish[id]=(orbit.fish[id]||0)+1;orbit.catchCount++;trip.coins+=n
+ lake28((orbit.fish[id]===1?'¡Nueva especie! ':'')+fauna28[id]+' · '+'★'.repeat(rank+1)+'<br>+'+n+' monedas')
+}
+const food28=['🍞 Pan','🧀 Queso','🍅 Tomate','🥛 Leche','🍓 Fresa','🍫 Chocolate']
+const menu28=[['Bikini lunar','010'],['Tostada de ruta','021'],['Batido rosa','343'],['Chocolate caliente','353'],['Tarta de mayo','0454'],['Pizza cometa','0212'],['Copa de las uvas','34543'],['Torre del revisor','01210'],['Pastel de medianoche','05453']]
+function chef28(i){
+ let msg='',order=menu28[orbit.served%Math.min(menu28.length,3+3*orbit.kitchen)]
+ if(i===-1){orbit.stock=orbit.stock.map(x=>x+3);msg='Despensa llena. Los ingredientes son gratis.'}
+ if(i===-2)orbit.plate.pop()
+ if(i===-3){
+ if(orbit.plate.join('')===order[1]){
+ for(let k of orbit.plate)orbit.stock[k]--
+ orbit.plate=[];orbit.served++;let reward=order[1].length+orbit.kitchen;trip.coins+=reward
+ msg='¡Marchando! +'+reward+' monedas.'
+ if(orbit.served===3||orbit.served===9){orbit.kitchen++;msg+=' Nueva carta desbloqueada.'}
+ order=menu28[orbit.served%Math.min(menu28.length,3+3*orbit.kitchen)]
+ }else msg='Revisa el orden de los ingredientes. Puedes quitar el último.'
+ }
+ if(i>=0&&orbit.plate.length<order[1].length){
+ if(orbit.stock[i]>orbit.plate.filter(x=>x===i).length)orbit.plate.push(i)
+ else msg='Repón la despensa para seguir.'
+ }
+ panel28('El fogón de Squirtle','<p>⭐ Nivel '+(orbit.kitchen+1)+' · '+orbit.served+' pedidos servidos'+(orbit.kitchen<2?' · Siguiente carta a los '+[3,9][orbit.kitchen]:' · Carta completa')+'</p><div class="scene">🐢 Mesa '+(1+orbit.served%5)+' pide <strong>'+order[0]+'</strong><p>'+[...order[1]].map(k=>food28[k]).join(' → ')+'</p>Añade los ingredientes en orden y sirve.<div class="platter">'+(orbit.plate.map(k=>food28[k].split(' ')[0]).join(' ')||'🍽️')+'</div>'+msg+'</div>'+duo(food28.map((x,j)=>x+' ×'+(orbit.stock[j]-orbit.plate.filter(k=>k===j).length)),'chef28')+btn('Deshacer','chef28(-2)')+' '+btn('Servir','chef28(-3)')+'<p>'+btn('Reponer gratis','chef28(-1)')+'</p>')
+}
+if(typeof location!=='undefined'&&location.hash==='#mapa')space28()
 </script></html>
